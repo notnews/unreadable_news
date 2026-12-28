@@ -22,7 +22,9 @@ At a finer resolution, we can see that the Sunday newspaper has more articles th
 
 <p align="center"><img width="60%" src="figs/data_coverage/nyt_dowmonth_2006.png"></p>
 
-Before computing readability and lexical richness scores, we drop articles over the 99th percentile in text length and below the 1st percentile in text length or articles with fewer than 100 words, whichever is lower. We use the [Python package py-readability-metrics](https://pypi.org/project/py-readability-metrics/) to estimate where each article lies on the Flesch Reading Ease scale, Flesch-Kincaid Grade Level Scale, The Fog Scale, and the SMOG scale, along with the number of words, and such. We also use the [Python package LexicalRichness](https://pypi.org/project/lexicalrichness/) to estimate lexical richness.
+For the NYT analysis, we keep articles with more than 100 words and word counts strictly between the 1st and 99th percentiles. We use the [Python package py-readability-metrics](https://pypi.org/project/py-readability-metrics/) to compute Flesch Reading Ease, Gunning Fog, and SMOG scores. We also use the [Python package LexicalRichness](https://pypi.org/project/lexicalrichness/) to estimate lexical richness.
+
+The archived score files store Gunning Fog under `smog` and SMOG under `fog`. Use [`read_scores`](scripts/score_io.py) to read them. It checks the archived files against their recorded checksums and returns the same column names that the scoring notebooks now write, `gunning_fog` and `smog_index`. Run `python scripts/test_readability.py` to check the formulas and column names. The scoring library requires the NLTK sentence tokenizer (`python -m nltk.downloader punkt_tab`).
 
 
 ### What we find
@@ -60,10 +62,10 @@ Before computing readability and lexical richness scores, we drop articles over 
       
     <p align="center"><img width="55%" src="figs/nyt_readability_flesch_ease.png"></p>
     
-    * We get similar findings using the [SMOG](https://en.wikipedia.org/wiki/SMOG) (Simple Measure of Gobbledygook) readability index. This measure depends on the number of sentences and polysyllabic words. The higher the number, the less readable the text. 
+    * We get similar findings using the [Gunning Fog index](https://en.wikipedia.org/wiki/Gunning_fog_index). This measure depends on average sentence length and the percentage of complex words. The higher the number, the less readable the text. Average Gunning Fog fell from 15.25 in 1987 to 14.36 in 2007 (through June 19).
       <details>
         <summary><em>Figure notes</em></summary>
-        <em>Each marker is an annual average of NYT articles. NYT articles with word count in the top and bottom one percentile are dropped. Both lines are indexed to 1987—the first year of our sample—so that each subsequent marker indicates annual percentage change since the base year of 1987.</em>
+        <em>Each marker shows the percentage change in an annual average since 1987. Higher Flesch Reading Ease and lower Gunning Fog both indicate easier reading. Gunning Fog is available for all 1,432,094 articles in the analysis. SMOG requires at least 30 sentences and is available for 683,611 of them.</em>
       </details>    
       
     <p align="center"><img width="55%" src="figs/nyt_readability_index.png"></p>
