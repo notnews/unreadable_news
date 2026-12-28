@@ -1,22 +1,20 @@
 # Unreadable News: How Readable is American News?
 
-"[M]ore than half of Americans between the ages of 16 and 74 (54%) read below the equivalent of a sixth-grade level."
+Is the language of the news a barrier to becoming politically informed? We estimate the readability of news from [The New York Times](https://github.com/notnews/nytimes-corpus-extractor), [CNN](https://github.com/notnews/cnn_transcripts), [NPR](https://github.com/zcgzcgzcg1/MediaSum/tree/main/data), and [MSNBC](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi%3A10.7910%2FDVN%2FUPJDE1).
 
-https://apmresearchlab.org/10x-adult-literacy
+### NYT articles score lowest on reading ease
 
-Are these low levels of reading comprehension a barrier to becoming politically informed? To shed light on the concern, we estimate the readability of news produced by prominent outlets: [The New York Times](https://github.com/notnews/nytimes-corpus-extractor),  [CNN](https://github.com/notnews/cnn_transcripts), [NPR](https://github.com/zcgzcgzcg1/MediaSum/tree/main/data), and [MSNBC](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi%3A10.7910%2FDVN%2FUPJDE1).
+The average NYT article has a lower Flesch Reading Ease score and greater lexical diversity than the average transcript from CNN, NPR or MSNBC. Over time, NYT articles got longer and slightly easier to read by this measure.
 
-### NYT is the least readable
-
-The NYT has the lowest readability score of the four outlets, with readers needing a high school education or more to read the average article. NYT also uses more unique terms. Even so, the readability of NYT articles has increased slightly while the other three news outlets (CNN, NPR, MSNBC) have either remained as readable or become slightly worse over time. The trend in NYT's readability suggests they feel competition from alternative news sources, both traditional and non-traditional. Our findings suggest NYT is striving to increase accessibility while maintaining its key demographic of college-educated Americans.
+Flesch combines two averages, words per sentence and syllables per word. Moving a paragraph from the beginning of a story to the end leaves both averages unchanged. That distinction matters when readers have little time. [Trexler (2026)](https://doi.org/10.1017/S0007123425101300) found that where policy information appeared affected what readers recalled under time pressure. We have no direct measure of what readers understood or how much schooling they needed.
 
 ### Data and Methods
 
-NYT article data is available for 1987&ndash;2007 (21 years), N = 1.8 million:
+The archive contains 1,845,814 NYT article records from January 1987 through June 19, 2007. Of these, 1,432,094 meet the word-count criteria below.
 
 <p align="center"><img width="60%" src="figs/data_coverage/nyt_monthyear.png"></p>
 
-At a finer resolution, we can see that the Sunday newspaper has more articles than the weekday editions, and increasingly so. Below is a plot for two full years of NYT data coverage:
+At a finer resolution, we can compare article counts in the Sunday newspaper and weekday editions. Below is a plot for two full years of NYT data coverage:
 
 <p align="center"><img width="60%" src="figs/data_coverage/nyt_dowmonth_1987.png"></p>
 
@@ -27,9 +25,9 @@ Before computing readability and lexical richness scores, we drop articles over 
 
 ### What we find
 
-1. While the average NYT article length has increased over time, so has the readability and the lexical richness. Using alternative measures of readability and lexical richness doesn't change the substantive results.
+1. The average NYT article got longer over time. Its readability and lexical richness also increased.
 
-    * The average length of an article has increased over the years from ~550 words to ~675 words (an average reading time of 2–3 minutes) in 2007:
+    * Average length increased from 568 words in 1987 to 675 words in the first part of 2007.
       <details>
         <summary><em>Figure notes</em></summary>
          <em>Each marker is an average of NYT articles for each month-year. The red line is a LOWESS (locally weighted scatterplot smoothing) with a generous smoothing          bandwidth.</em>
@@ -37,22 +35,16 @@ Before computing readability and lexical richness scores, we drop articles over 
 
     <p align="center"><img width="55%" src="figs/nyt_wordcount.png"></p>
 
-      * The number of words in an article in NYT has also increased over time:
+    * Word count and the number of unique words per article move together over time. Does this mean the lexical richness of NYT articles has remained steady over time?
       <details>
         <summary><em>Figure notes</em></summary>
-        <em>Each marker is an average of NYT articles for each month-year. The red line is a LOWESS (locally weighted scatterplot smoothing) with a generous smoothing bandwidth.</em>
-      </details>
-    
-    * Word count and the number of unique words per article move together over time. Does this mean the lexical richness of NYT articles has remained steady over time? Our results on lexical richness below suggest a steady increase in lexical richness.
-      <details>
-        <summary><em>Figure notes</em></summary>
-        <em>Each marker is an annual average of NYT articles. Both lines are indexed to 1987—the first year of our sample—so that each subsequent marker indicates annual percentage change since the base year of 1987.</em>
+        <em>Each marker is an annual average of NYT articles. Both lines are indexed to 1987—the first year of our sample—so that each subsequent marker shows the percentage change since 1987.</em>
       </details>    
     <p align="center"><img width="55%" src="figs/nyt_words_uniquewords.png"></p>
 
 2. Our main measure of readability is the [Flesch Reading-Ease measure](https://en.wikipedia.org/wiki/Flesch%E2%80%93Kincaid_readability_tests). This measure is inversely related to the average number of syllables per word and the average number of words per sentence. A higher score indicates greater ease of reading. 
 
-    * The figure below shows that between 1987 and the turn of the millennium, readability increased by 4 points. To get a sense of the rise, a 10-point gap in Flesch reading ease can separate US grades. At the end of our sample, the average NYT article has a level of readability that is considered fairly difficult: a level understandable for 10th&ndash; 12th-grade students.
+    * Average Flesch Reading Ease rose from 48.60 in 1987 to 52.06 in 2000 and 52.14 in 2006, the last full year. The average through June 19, 2007 was 51.78.
       <details>
         <summary><em>Figure notes</em></summary>
         <em>Each marker is an average of NYT articles for each month-year. NYT articles with word count in the top and bottom one percentile are dropped. The red line is a LOWESS (locally weighted scatterplot smoothing) with a generous smoothing bandwidth.</em>
@@ -82,37 +74,44 @@ MTLD measures lexical richness using the mean length of sequential words in a te
     * An alternative measure is simply the TTR (type-token ratio). The benefit of this measure is that it's intuitive. Both suggest an increase in lexical richness.
       <details>
         <summary><em>Figure notes</em></summary>
-        <em>Each marker is an annual average of NYT articles. NYT articles with word count in the top and bottom one percentile are dropped. Both lines are indexed to 1987—the first year of our sample—so that each subsequent marker indicates annual percentage change since the base year of 1987.</em>
+        <em>Each marker is an annual average of NYT articles. NYT articles with word count in the top and bottom one percentile are dropped. Both lines are indexed to 1987—the first year of our sample—so that each subsequent marker shows the percentage change since 1987.</em>
       </details>    
       
     <p align="center"><img width="55%" src="figs/nyt_lexicalrichness_index.png"></p>
 
-4. Using data for three other outlets (CNN 2001&ndash;2022, NPR 2005&ndash;2019, and MSNBC 2003&ndash;2021), we see that NYT is the least readable while being the most lexically rich. For instance, NYT has an average of ~50 while CNN has an average of ~70 for the Flesch reading ease score. This 20-point difference is stark. A score of 50 is at the more readable tail of the US college level (50&ndash;30), which is the key NYT demographic. A score of ~70, on the other hand, is at the more readable tail of the 8th&ndash;9th grade in US school level reading level (70&ndash;60). In other words, the difference in readability between NYT and CNN is years of education.
+4. We compare NYT articles with transcripts from CNN (2000&ndash;2022), NPR (2005&ndash;2019) and MSNBC (2003&ndash;2022). The mean Flesch score was 51.06 for the NYT and 68.91 for CNN, a difference of 17.85 points. The outlets cover different years and use different formats. The bars show means and the lines extend one standard deviation above and below each mean.
 
 <p align="center">
-  <img alt="Light" src="figs/readability_nyt_cnn_npr_msnbc.png" width="45%">
+  <img alt="Mean Flesch Reading Ease by outlet" src="figs/readability_nyt_cnn_npr_msnbc.png" width="48%">
 &nbsp; &nbsp; &nbsp; &nbsp;
-  <img alt="Dark" src="figs/lexicalrichness_nyt_cnn_npr_msnbc.png" width="45%">
+  <img alt="Mean lexical richness by outlet" src="figs/lexicalrichness_nyt_cnn_npr_msnbc.png" width="48%">
 </p>
 
 
-5. We also split NYT articles into political vs apolitical (hard vs soft) news using the news desks and online sections. We find that NYT political news has far lower readability than NYT apolitical news. More than 50% of NYT political news requires some college education. While not as obvious from the boxplot, more than 85% of NYT political news requires US 12th grade. For NYT apolitical news, only about 30% require some college education.
+5. We use the NYT news desk and online section to identify *soft news*, including arts, sports and travel. We call the remaining group *other articles*. It includes 32,879 classifieds and 19,418 obituaries as well as political coverage. The mean Flesch score was 55.87 for soft news and 48.66 for other articles. Looking separately at the National and Foreign desks gives means of 46.38 and 42.18.
 
 <p align="center">
-  <img alt="Light" src="figs/nyt_boxplot_read.png" width="45%">
-&nbsp; &nbsp; &nbsp; &nbsp;
+  <img alt="Median reading ease was 48.59 for other articles and 56.07 for soft news." src="figs/nyt_boxplot_read.png" width="65%">
 </p>
 
-Lexical richness for NYT political vs apolitical news on the other hand does not display the same level of difference (as in readability): 
+The two groups overlap substantially in lexical richness. The median MTLD was 98.00 for other articles and 101.79 for soft news.
 
 <p align="center">
-  <img alt="Light" src="figs/nyt_boxplot_lex.png" width="35%">
-&nbsp; &nbsp; &nbsp; &nbsp;
+  <img alt="The two groups overlap in lexical richness." src="figs/nyt_boxplot_lex.png" width="65%">
 </p>
 
-How unreadable is NYT news? One way to contextualize this is to note that NYT's *soft news* has lower readability than the median CNN, NPR, and MSNBC article: 
+Even the median NYT soft news article (56.07) scores lower on reading ease than the median transcript from CNN (69.09), NPR (66.11) or MSNBC (64.98). The figure below includes all NYT articles in the analysis. In each box plot the line marks the median and the box spans the middle half of scores. Whiskers extend to the most extreme scores within 1.5 interquartile ranges of the box. More extreme observations are hidden.
 
 <p align="center">
-  <img alt="Light" src="figs/boxplot_read_nyt_cnn_npr_msnbc.png" width="55%">
-&nbsp; &nbsp; &nbsp; &nbsp;
+  <img alt="Distribution of Flesch Reading Ease for NYT articles and CNN, NPR and MSNBC transcripts." src="figs/boxplot_read_nyt_cnn_npr_msnbc.png" width="65%">
 </p>
+
+### Did the mix of NYT articles change?
+
+Between 1987 and 2006, the first and last full years, average reading ease rose 3.53 points and average lexical richness rose 26.9%. Comparing articles from the same desk with exactly the same word count gives smaller increases of 1.79 points and 17.6%.
+
+We averaged scores separately by year for each combination of desk and word count. We gave each combination the same weight in both years, equal to its smaller article count. The comparison includes 52,893 of 94,274 articles in 1987 and 34,920 of 67,859 in 2006. It leaves out articles without a match, so the change in the estimates could reflect both the narrower sample and the weighting.
+
+### Reproducing the comparisons
+
+Run the [outlet](scripts/03_nyt_cnn_npr_msnbc.ipynb) and [NYT](scripts/04_nyt_hard_news.ipynb) notebooks from the scripts directory using pandas 2 or later, NumPy, Matplotlib and seaborn 0.13 or later. The NYT notebook includes the full desk and section lists. Both notebooks use the archived scores. The [text cleaner](scripts/data_utils.py) used for NYT articles removes digits, parenthetical text and some phrases before colons. To assess the effect of these omissions on the scores we would need to rescore the original articles.
