@@ -71,7 +71,7 @@ Before computing readability and lexical richness scores, we drop articles over 
 3. Our main measure for the lexical richness (also called [lexical diversity](https://en.wikipedia.org/wiki/Lexical_diversity)) of the average NYT article is the MTLD ([Measure of Lexical Diversity (McCarthy 2005, McCarthy and Jarvis 2010)](https://github.com/lsys/lexicalrichness)). 
 MTLD measures lexical richness using the mean length of sequential words in a text that can maintain a minimal level of type-token ratio (TTR, also known as text-type ratio). This ratio is simply the number of unique words divided by total words. A higher value indicates greater lexical richness.
 
-    * In NYT, average lexical richness increased by over 40% in 21 years.
+    * Average lexical richness (MTLD) in the NYT increased by 27%, from 87.2 in 1987 to 110.7 in 2007 (through June 19).
       <details>
         <summary>Figure notes</summary>
         <em>Each marker is an average of NYT articles for each month-year. NYT articles with word count in the top and bottom one percentile are dropped. The red line is a LOWESS (locally weighted scatterplot smoothing) with a generous smoothing bandwidth.</em>
