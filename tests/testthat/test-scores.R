@@ -31,8 +31,13 @@ test_that("annual means match the notebooks", {
   expect_equal(round(annual$mtld_mean, 3), c(87.207, 110.634, 110.733))
 })
 
+# The notebooks left out these three desk names. Without them, soft news matches.
 test_that("desk categories and soft news match the notebooks", {
-  soft <- nyt[nyt$is_soft_news, ]
+  added <- c("Business/Financial Desk", "Arts & Leisure Desk", "Metropolitan desk")
+  soft <- dplyr::filter(
+    nyt,
+    is_soft_news & !(news_desk %in% added & !online_section %in% soft_sections)
+  )
   expect_equal(nrow(soft), 476606)
   expect_equal(round(mean(soft$flesch_reading_ease), 3), 55.870)
   desks <- summarize_scores(nyt, category)
@@ -45,4 +50,27 @@ test_that("each desk name has one category", {
   desks <- readr::read_csv(desk_file, col_types = "cc", trim_ws = FALSE)
   expect_false(anyDuplicated(desks$news_desk) > 0)
   expect_setequal(setdiff(soft_desks, desks$category), character())
+})
+
+test_that("few articles have a desk name that no category covers", {
+  unlisted <- dplyr::count(dplyr::filter(nyt, is.na(category), !is.na(news_desk)), news_desk)
+  expect_lt(max(unlisted$n), 200)
+})
+
+test_that("a fixed mix reproduces the desk-and-length comparison in PR #3", {
+  change <- score_change_fixed_mix(nyt, c(1987, 2006), c("news_desk", "terms"))
+  expect_equal(round(change$flesch_change, 2), 1.79)
+  expect_equal(round(change$mtld_pct_change, 1), 17.6)
+  expect_equal(change$coverage_pct, 100 * (52893 + 34920) / (94274 + 67859))
+})
+
+test_that("a fixed mix removes a change that comes only from the mix", {
+  scores <- tibble::tibble(
+    year = rep(c(1, 2), each = 4),
+    desk = c("a", "a", "a", "b", "a", "b", "b", "b"),
+    flesch_reading_ease = c(40, 40, 40, 60, 40, 60, 60, 60),
+    mtld = flesch_reading_ease
+  )
+  expect_equal(score_change(scores, c(1, 2))$flesch_change, 10)
+  expect_equal(score_change_fixed_mix(scores, c(1, 2), "desk")$flesch_change, 0)
 })

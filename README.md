@@ -2,7 +2,7 @@
 
 Can people read the news they need to follow politics? This repository measures one part of that question: how hard the text is. It scores articles from [The New York Times](https://github.com/notnews/nytimes-corpus-extractor) and transcripts from [CNN](https://github.com/notnews/cnn_transcripts), [NPR](https://github.com/zcgzcgzcg1/MediaSum/tree/main/data) and [MSNBC](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi%3A10.7910%2FDVN%2FUPJDE1). All comparisons are descriptive.
 
-The main measure is [Flesch Reading Ease](https://en.wikipedia.org/wiki/Flesch%E2%80%93Kincaid_readability_tests), which falls as sentences get longer and words gain syllables. Higher scores mean easier text. We also report lexical richness, measured by [MTLD](https://github.com/lsys/lexicalrichness): roughly, how many words a text runs before it starts repeating itself. Neither measures what readers understood.
+The main measure is [Flesch Reading Ease](https://en.wikipedia.org/wiki/Flesch%E2%80%93Kincaid_readability_tests), which falls as sentences get longer and words gain syllables. Higher scores mean easier text. We also report lexical richness, measured by [MTLD](https://github.com/lsys/lexicalrichness): roughly, how many words a text runs before it starts repeating itself. Neither measures what readers understood. Flesch also ignores how a story is told: moving a key fact from the last paragraph to the first leaves the score unchanged, though such choices affect what readers remember ([Trexler 2026](https://doi.org/10.1017/S0007123425101300)).
 
 ## What we find
 
@@ -14,7 +14,7 @@ The mean Flesch score is 51.1 for the NYT, against 68.9 for CNN, 65.8 for NPR an
 
 ### 2. Foreign and national news are the hardest parts of the NYT
 
-Median reading ease runs from 41.7 on the Foreign desk and 46.4 on the National desk to 64.8 in Sports. Soft news averages 55.9 and everything else 48.7. Sports accounts for much of that gap: without the Sports desk, soft news averages 52.2.
+Median reading ease runs from 41.7 on the Foreign desk and 46.4 on the National desk to 64.8 in Sports. Soft news averages 55.9 and everything else 48.6. "Everything else" is broad: it includes 32,879 classifieds and 19,418 obituaries. Sports accounts for much of that gap: without the Sports desk, soft news averages 52.2.
 
 <p align="center"><img alt="Median and middle half of reading ease for 25 groups of NYT desks" src="figs/nyt_desks.png" width="75%"></p>
 
@@ -26,6 +26,20 @@ Lexical richness stepped up at all ten of the largest desk groups, by 4 to 16 po
 
 <p align="center"><img alt="Monthly means of reading ease, lexical richness and article length at the NYT, 1987 to 2007" src="figs/nyt_trend.png" width="75%"></p>
 
+### 4. The size of the change depends on which articles we compare
+
+Each row answers a different question. The first describes the average article in the paper. The second describes political news. The last two ask how much scores changed among articles from the same desks, or the same desks and lengths. Editors choose the desks and lengths too, so the last two rows describe part of the change and do not correct the first.
+
+| Articles compared | Flesch, 1987&ndash;2006 | Flesch, 1991&ndash;2006 | MTLD, 1987&ndash;2006 | MTLD, 1991&ndash;2006 |
+| --- | ---: | ---: | ---: | ---: |
+| All articles | +3.5 | +1.4 | +26.9% | +11.4% |
+| National and Foreign desks | +1.8 | +0.7 | +22.1% | +4.5% |
+| Without classifieds and obituaries | +3.6 | +1.4 | +27.5% | +11.6% |
+| Same mix of desks | +2.9 | +1.0 | +23.7% | +8.8% |
+| Same mix of desks and lengths | +2.3 | +0.6 | +20.4% | +7.6% |
+
+Flesch columns are changes in points and MTLD columns are percent changes. 1991 is the first full year after the step in late 1990. The scores rose in every row, and by less than half as much when the comparison starts in 1991. The matched rows leave out articles with no counterpart in the other year. They keep 95% and 84% of articles from 1987 and 2006, and 93% and 81% from 1991 and 2006.
+
 ## Data
 
 | Outlet | Years | Texts analyzed |
@@ -35,11 +49,11 @@ Lexical richness stepped up at all ten of the largest desk groups, by 4 to 16 po
 | NPR | 2005&ndash;2019 | 46,243 |
 | MSNBC | 2003&ndash;2022 | 25,772 |
 
-We keep texts of more than 100 words whose length falls strictly between the 1st and 99th percentiles of their archive. The two MSNBC archives are pooled to set the percentiles. The NPR percentiles come from an archive that also contains CNN transcripts.
+We keep texts of more than 100 words whose length falls strictly between the 1st and 99th percentiles of their archive. The two MSNBC archives are pooled to set the percentiles. The NPR percentiles come from an archive that also contains CNN transcripts. The MSNBC archives contain about 120 repeated rows, which we keep.
 
 `data/*_textstat.csv.gz` holds one row of scores per text. The original texts behind these scores are not included. In these files the `fog` and `smog` columns are swapped: `fog` holds SMOG and `smog` holds Gunning Fog. The scoring code had the two reversed when it made them. It is now fixed, but the files are unchanged. The analysis uses neither column.
 
-[`data/reference/nyt_desks.csv`](data/reference/nyt_desks.csv) groups 336 spellings of NYT desk names into 25 categories. An article is soft news if its desk or online section is on the lists in [`R/config.R`](R/config.R).
+[`data/reference/nyt_desks.csv`](data/reference/nyt_desks.csv) groups 339 spellings of NYT desk names into 25 categories. An article is soft news if its desk or online section is on the lists in [`R/config.R`](R/config.R).
 
 ## Reproduce
 
@@ -50,6 +64,6 @@ make restore   # install the package versions in renv.lock
 make check     # run the analysis, tests and linter
 ```
 
-`make analysis` alone runs the four numbered files in `scripts/`. They print the numbers quoted above and write the three figures. Shared functions are in `R/`.
+`make analysis` alone runs the five numbered files in `scripts/`. They print the numbers quoted above and write the three figures. Shared functions are in `R/`.
 
 [`scripts/data_utils.py`](scripts/data_utils.py) is the Python code that cleaned and scored the texts, kept as a record of how the scores were made. `make test_scoring` checks it and needs [uv](https://docs.astral.sh/uv/). The cleaner removes digits, parenthetical text and some phrases before colons. The notebooks that called it and plotted the results are in the [history](https://github.com/notnews/unreadable_news/tree/5669eba/scripts).

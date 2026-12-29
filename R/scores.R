@@ -91,3 +91,44 @@ summarize_scores <- function(scores, ...) {
     .by = c(...)
   )
 }
+
+# Change in mean scores between two years.
+score_change <- function(scores, years) {
+  means <- scores |>
+    dplyr::filter(year %in% years) |>
+    dplyr::summarize(
+      dplyr::across(c(flesch_reading_ease, mtld), mean),
+      .by = year
+    )
+  start <- means[means$year == years[1], ]
+  end <- means[means$year == years[2], ]
+  tibble::tibble(
+    flesch_change = end$flesch_reading_ease - start$flesch_reading_ease,
+    mtld_pct_change = 100 * (end$mtld / start$mtld - 1),
+    coverage_pct = 100
+  )
+}
+
+# The same change with the mix of groups held fixed. Each group counts equally in
+# both years, weighted by its smaller number of articles. Articles whose group is
+# missing in either year drop out; coverage_pct is the share that remains.
+score_change_fixed_mix <- function(scores, years, groups) {
+  pair <- dplyr::filter(scores, year %in% years)
+  matched <- pair |>
+    dplyr::filter(dplyr::if_all(dplyr::all_of(groups), \(x) !is.na(x))) |>
+    dplyr::summarize(
+      n = dplyr::n(),
+      dplyr::across(c(flesch_reading_ease, mtld), mean),
+      .by = c(dplyr::all_of(groups), year)
+    ) |>
+    dplyr::mutate(n_years = dplyr::n(), weight = min(n), .by = dplyr::all_of(groups)) |>
+    dplyr::filter(n_years == 2)
+
+  matched |>
+    dplyr::summarize(
+      dplyr::across(c(flesch_reading_ease, mtld), \(x) weighted.mean(x, weight)),
+      .by = year
+    ) |>
+    score_change(years) |>
+    dplyr::mutate(coverage_pct = 100 * sum(matched$n) / nrow(pair))
+}
