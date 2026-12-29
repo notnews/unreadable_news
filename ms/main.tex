@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+
+\RequirePackage{fontspec}
+
+\usepackage{xcolor}
+
+% Apple's text gray (from the cls)
+\definecolor{fgcolor}{HTML}{333333}
+\color{fgcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+
+% TeX Gyre Pagella, a Palatino, with its matching math font. Loaded by filename
+% because XeTeX resolves filenames through kpathsea and font names through
+% fontconfig, and a TinyTeX install registers neither its serif nor its math
+% faces with the latter. Loading by filename also means fontspec cannot guess
+% the companion weights, so each is named.
+\setmainfont{texgyrepagella-regular.otf}[
+  BoldFont       = texgyrepagella-bold.otf,
+  ItalicFont     = texgyrepagella-italic.otf,
+  BoldItalicFont = texgyrepagella-bolditalic.otf,
+]
+\setsansfont{texgyreheros-regular.otf}[
+  BoldFont   = texgyreheros-bold.otf,
+  ItalicFont = texgyreheros-italic.otf,
+  Scale      = MatchLowercase,
+]
+\setmonofont{texgyrecursor-regular.otf}[
+  BoldFont = texgyrecursor-bold.otf,
+  Scale    = MatchLowercase,
+]
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[authoryear,round]{natbib} % for \citet / \citep
+\usepackage{graphicx}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\input{generated/numbers}
+
+\title{Political News Stayed Hard to Read:\\ \emph{The New York Times} and American Readers, 1987--2006}
+\author{}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Political news in \emph{The New York Times} was hard to read in 1987 and still hard in 2006. Its mean Flesch Reading Ease score moved between \numFleschLow{} and \numFleschPeak{} and ended at \numFleschLast{}. A randomly chosen article from 2006 was easier than one from 1987 \numEasierLast{} percent of the time, against 50 percent if nothing had changed. If each reader can follow articles down to some fixed score, the most any reader gained was fewer than \numReachLastCeiling{} in every 100 articles. Americans did not become better readers either. Adults' average prose literacy was almost the same in 1992 and 2003, and scores fell at every level of education we compare. We find no sign that the gap between political news and its potential readers closed.
+\end{abstract}
+
+\section*{Introduction}
+
+A citizen who wants to know what the government is doing usually has to read or hear about it from someone else. If the account is too hard to follow, being able to buy the newspaper is of little use. So it matters whether people can read political news, and whether that has become more or less common.
+
+Two things determine the answer: how hard the news is and how well people read. Each can change without the other. News can get simpler while readers get worse, or readers can improve while the news gets harder. We ask how both moved in the United States between 1987 and 2006, using \numArticlesPolitical{} political news articles from \emph{The New York Times} and federal tests of reading.
+
+Easier is not always better. Some policies are complicated, and an article can become simpler by leaving out what matters. Nor does every newspaper have to serve every reader. The \emph{Times} writes for a well-educated audience, and people who find it hard can turn to other sources or to none. That last choice has a cost. As media choice grew, people who preferred entertainment left the news and learned less about politics \citep{prior2005}. Difficulty may add to that cost. In field experiments with \emph{The Washington Post} and \emph{Upworthy}, readers preferred simpler headlines \citep{shulman2024}. We treat ease as one condition for learning from the news and do not assume that more of it is always good.
+
+Over the previous century, newspapers had moved away from readers. Stories in the \emph{Times} and the \emph{Los Angeles Times} became gradually harder between 1885 and 1989, mainly because journalists used longer words \citep{danielson1992}. Our data begin about where that study ends. The century-long trend did not continue, but it was not reversed by much. Political news became slightly easier in the 1990s and then slightly harder.
+
+\section*{Data and Measures}
+
+The \emph{Times} scores cover \numArticlesAll{} articles published from January 1987 through June 19, 2007. The dates match those of the New York Times Annotated Corpus \citep{sandhaus2008}. We have each article's scores, date, desk, online section and length, but not its text. We leave out articles of 100 words or fewer and those in the shortest and longest 1 percent. We count as political news the \numArticlesPolitical{} articles from the National and Foreign desks. These desks also cover crime, disasters and other events that are not strictly political, and some political stories ran elsewhere. We therefore also report a wider group of desks and a definition based on online sections.
+
+We measure ease with the Flesch Reading Ease score \citep{flesch1948}:
+\[
+206.835 - 1.015 \times \frac{\text{words}}{\text{sentences}} - 84.6 \times \frac{\text{syllables}}{\text{words}} .
+\]
+Higher scores mean shorter sentences and shorter words. One point is worth about one word per sentence, holding word length fixed. The score knows nothing about whether a word is familiar, whether an argument is clear or what the reader already knows. Measures built for political text use more information, including how rare words are \citep{benoit2019}, but they need the text itself.
+
+We take reading ability from two federal assessments. The adult literacy surveys tested prose literacy, the ability to use continuous text such as news stories, in 1992 and 2003 \citep{nces2007naal}. The long-term trend assessment tested the reading of 17-year-olds seven times between 1988 and 2004 in a constant format \citep{nces2013ltt}. Both use scales from 0 to 500, but the two scales are not the same, so we compare each only with itself.
+
+\section*{Political News Barely Changed}
+
+Political news rose from \numFleschFirst{} on the Flesch scale in 1987 to \numFleschPeak{} in 2000, a gain of \numRise{} points (Figure~\ref{fig:trend}, top). By 2006 it had fallen by \numFall{} points, to \numFleschLast{}. If word length had stayed the same, the rise would amount to sentences about \numRiseWords{} words shorter, and the fall to sentences about \numFallWords{} words longer. Neither path was smooth. The score had already reached \numFleschNinetySix{} in 1996 and dropped for two years before returning to that level.
+
+These changes are small. A randomly chosen political article from 2000 was easier than one from 1987 \numEasierPeak{} percent of the time, where 50 percent would mean no change. For 2006 against 1987 the figure is \numEasierLast{} percent. The year of publication accounts for \numYearShare{} percent of the variation in scores across articles. Differences within a single year were larger: in 2000, stories from the National desk averaged \numDeskGap{} points easier than those from the Foreign desk, and Sports stories \numSportsGap{} points easier. The rise is too large to be ordinary fluctuation, since the average moved by \numMoveMean{} points in a typical year and never by more than \numMoveMax{}. The later fall stands out less. A regular reader is unlikely to have noticed either.
+
+The same change can be put in terms of what a reader can reach. Suppose a person can follow every article that scores above some limit and none below it. We do not know anyone's limit, so we try them all and look for the reader who gained the most. Between 1987 and 2006 that reader went from being able to follow \numReachLastBefore{} percent of political articles to \numReachLastAfter{} percent, a gain of \numReachLast{} in every 100. No other reader gained more. From 1991 the largest gain is \numReachLate{} in 100. Between 1987 and 2000 it was larger, \numReachPeak{} in 100, and some of that may come from the break in the archive described below. Real readers do not have sharp limits, and the Flesch score captures only part of what makes an article hard, so these figures describe the text and do not measure comprehension.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{../figs/political_news.png}
+\caption{Political News and Reading Ability. The top panel shows the annual mean Flesch score of articles from the National and Foreign desks; 2007 runs through June 19. The bottom panel shows average scores and 95 percent confidence intervals from two different tests, so the levels of the two lines cannot be compared with each other.}
+\label{fig:trend}
+\end{figure}
+
+Table~\ref{tab:robust} shows how the change depends on the choices we made. It varies the statistic, the definition of political news, and the mix of desks and article lengths. In all \numVersions{} versions political news became easier between 1987 and 2000 and harder between 2000 and 2006. The size of the fall varies more, from \numFallLow{} points at the Foreign desk to \numFallHigh{} at the National desk. The two desks also differ in the balance: since 1991, foreign news has become easier on net and national news harder.
+
+\begin{table}[t]
+\centering
+\caption{Change in the Flesch Score of Political News under Different Choices}
+\label{tab:robust}
+\footnotesize
+\input{generated/robustness}
+
+\medskip
+\begin{minipage}{0.96\textwidth}
+\footnotesize
+\emph{Notes:} Each entry is the change in points between the two years; positive means easier. Unless noted, rows use articles from the National and Foreign desks. ``Averages of adjacent years'' replaces each year with the mean of the annual means for that year and the full years on either side. The ``same mix'' rows give each desk, or each pair of desk and exact word count, the same weight in both years.
+\end{minipage}
+\end{table}
+
+The starting year matters more than any of these choices. Measured from 1987, political news ends \numNet{} points easier. Measured from 1991, it ends only \numNetLate{} points easier, and the \numVersions{} versions range from $\numNetLateLow$ to $+\numNetLateHigh$. The reason to look at 1991 is a break in the archive. Between August and November 1990, a measure of vocabulary richness \citep{mccarthy2010} jumps at all ten of the paper's largest groups of desks. A change that sudden and that widespread looks more like a change in how articles were stored than in how they were written. We do not yet know its cause or how much it affected the Flesch scores. The rise does not depend on it entirely: from 1991 to 2000, political news still gained \numRiseLate{} points.
+
+Choosing 2000 also matters, because it is the highest year. We therefore fit a line to the monthly means in every window of a given length, starting a new window each month. Political news became easier in \numRisingThree{} percent of three-year windows, \numRisingFive{} percent of five-year windows and \numRisingTen{} percent of ten-year windows. A steady trend would push these shares toward 100 percent, especially in the longest windows. The record is better described as a rise followed by a partial reversal.
+
+Two other changes affected readers. The archive holds half as many National and Foreign articles in 2006 (\numArticlesLast{}) as in 1987 (\numArticlesFirst{}), and the average article grew from \numWordsFirst{} to \numWordsLast{} words. The average article scored as slightly easier but took longer to read.
+
+\section*{Reading Ability Did Not Improve}
+
+% Scores typed below come from data/reference/ and the cited federal tables.
+
+If Americans had become better readers, the gap could have closed even with no change in the news. They did not. Average prose literacy among adults was 276 in 1992 and 275 in 2003, a difference well within sampling error (Table~\ref{tab:adults}). Among 17-year-olds, who would soon be voters, scores stood at 290 from 1988 through 1992 and slipped to 285 by 2004 (Figure~\ref{fig:trend}, bottom).
+
+\begin{table}[t]
+\centering
+\caption{Average Prose Literacy of Adults by Education}
+\label{tab:adults}
+\small
+\input{generated/adult_reading}
+
+\medskip
+\begin{minipage}{0.72\textwidth}
+\footnotesize
+\emph{Notes:} Scores run from 0 to 500. Standard errors are in parentheses. ``All adults'' includes groups not shown: people still in high school, those with an equivalency certificate and those with vocational training. Source: \citet{nces2007naal}.
+\end{minipage}
+\end{table}
+
+The flat average hides two opposing changes. Americans spent more time in school: the share of people 25 and older with a bachelor's degree rose from 21.4 percent in 1992 to 27.2 percent in 2003 \citep{nces2019educ}. But at each level of education, people read less well. Average scores fell by 11 points among those with a bachelor's degree and by 13 among those with graduate study. Some of this decline could come from who reached each level. As more people finish college, graduates become a less select group. The table cannot separate that from a decline in what a given person would have learned.
+
+The distinction matters for the \emph{Times}, whose readers are more educated than the public. A college degree in 2003 signaled weaker reading than it had in 1992. The number of graduates grew, but a writer who pictured a typical graduate would have been picturing a less able reader.
+
+\section*{What Happened to the Gap}
+
+We cannot say how large the gap is. Flesch points and test scores have no common unit, so there is no sum that shows how many adults could follow a typical political story. We can say which side moved. The average adult scored almost the same in 1992 and 2003, so for that reader the text decides the direction: the gap narrowed slightly during the 1990s and widened slightly after 2000. For 17-year-olds and for adults at a given level of education, ability fell. Whether the gap narrowed for them depends on whether the text eased by more than their reading slipped, which these measures cannot tell us.
+
+It is unlikely that the gap closed for most people. In 2003, 43 percent of adults scored at the Basic level or below in prose. The survey describes readers at the Basic level as able to understand ``short, commonplace prose'' \citep{nces2007naal}. A \emph{Times} article on national or foreign affairs in 2006 averaged \numWordsLast{} words and was neither short nor commonplace. This is a comparison of descriptions, not a test of comprehension, and we would not draw a line on the Flesch scale from it.
+
+Readers also had other places to go. Between 2003 and 2006, transcripts of CNN and MSNBC programs averaged \numCnnShared{} and \numMsnbcShared{} on the Flesch scale, against \numPoliticalShared{} for political news in the \emph{Times}. The difference is large, but some of it comes from comparing speech with writing. Transcribers decide where spoken sentences end, and conversation has short turns. The transcripts also cover all topics. They show that easier accounts of the news were available, not that they told people as much.
+
+\section*{Limits}
+
+Four limits bear on the conclusion. First, this is one newspaper, and an unusually demanding one. Local papers and television reached many people who never read the \emph{Times}. Second, the 1990 break makes comparisons with earlier years provisional. Comparing the text of articles from before and after the break would show whether the archive or the writing changed. Third, the Flesch score does not measure understanding. Two stories with the same score can differ in what they teach. In a recent experiment, common styles of political coverage left people recalling less of the key information than a style that put policy and democratic norms first \citep{trexler2026}. Fourth, adults were tested only twice, in 1992 and 2003, so we cannot follow adult ability year by year or match it to the peak in 2000.
+
+\section*{Conclusion}
+
+Political news in the \emph{Times} was about as hard to read in 2006 as in 1987. Small gains in the 1990s were half gone by the end. Over roughly the same years the average American adult read no better, and adults with a given amount of schooling read worse. Neither side moved enough to suggest that the gap closed.
+
+More schooling is often expected to produce a public better able to follow politics. In these data, attainment rose and average reading ability did not. If political news is meant to reach most citizens, writers cannot count on readers to close the distance. The next step is to test comprehension directly: give people political articles from different years and ask what they understood.
+
+\bibliographystyle{working-paper-apsr}
+\bibliography{refs}
+
+\end{document}

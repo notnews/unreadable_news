@@ -1,0 +1,10 @@
+population,year,score,se,source
+Adults,1992,276,1.1,https://nces.ed.gov/programs/digest/d07/tables/dt07_373.asp
+Adults,2003,275,1.3,https://nces.ed.gov/programs/digest/d07/tables/dt07_373.asp
+17-year-olds,1988,290,1.0,https://nces.ed.gov/programs/digest/d19/tables/dt19_221.85.asp
+17-year-olds,1990,290,1.1,https://nces.ed.gov/programs/digest/d19/tables/dt19_221.85.asp
+17-year-olds,1992,290,1.1,https://nces.ed.gov/programs/digest/d19/tables/dt19_221.85.asp
+17-year-olds,1994,288,1.3,https://nces.ed.gov/programs/digest/d19/tables/dt19_221.85.asp
+17-year-olds,1996,288,1.1,https://nces.ed.gov/programs/digest/d19/tables/dt19_221.85.asp
+17-year-olds,1999,288,1.3,https://nces.ed.gov/programs/digest/d19/tables/dt19_221.85.asp
+17-year-olds,2004,285,1.2,https://nces.ed.gov/programs/digest/d19/tables/dt19_221.85.asp

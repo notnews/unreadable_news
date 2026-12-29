@@ -97,3 +97,21 @@ test_that("the README table matches the analysis", {
   expect_match(line, row, fixed = TRUE)
   expect_match(line, sprintf("| %+.1f%% |", change$mtld_pct_change), fixed = TRUE)
 })
+
+test_that("political news gets easier to 2000 and harder after, at both desks", {
+  for (desk in political_desks) {
+    articles <- dplyr::filter(nyt, category == desk)
+    expect_gt(score_change(articles, c(1987, 2000))$flesch_change, 0)
+    expect_gt(score_change(articles, c(1991, 2000))$flesch_change, 0)
+    expect_lt(score_change(articles, c(2000, 2006))$flesch_change, 0)
+  }
+})
+
+test_that("adult reading fell at every education level but not on average", {
+  adults <- readr::read_csv(education_file, show_col_types = FALSE)
+  change <- adults$score_2003 - adults$score_1992
+  error <- sqrt(adults$se_1992^2 + adults$se_2003^2)
+  is_total <- adults$education == "All adults"
+  expect_true(all(change[!is_total] < -1.96 * error[!is_total]))
+  expect_lt(abs(change[is_total]), 1.96 * error[is_total])
+})

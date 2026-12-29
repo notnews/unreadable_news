@@ -2,8 +2,11 @@
 
 score_dir <- here::here("data")
 desk_file <- here::here("data", "reference", "nyt_desks.csv")
+reading_file <- here::here("data", "reference", "reading_scores.csv")
+education_file <- here::here("data", "reference", "adult_reading_by_education.csv")
 build_dir <- here::here("data", "build")
 figure_dir <- here::here("figs")
+manuscript_dir <- here::here("ms", "generated")
 
 nyt_file <- file.path(build_dir, "nyt_articles.rds")
 transcript_file <- file.path(build_dir, "transcripts.rds")
@@ -25,3 +28,6 @@ soft_sections <- c(
   "Arts", "Automobiles", "Books", "Dining and Wine", "Home and Garden",
   "Movies", "Sports", "Style", "Theater", "Travel"
 )
+
+# Desks that cover government and public affairs.
+political_desks <- c("National", "Foreign News")
