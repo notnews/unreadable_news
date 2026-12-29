@@ -116,3 +116,7 @@ How unreadable is NYT news? One way to contextualize this is to note that NYT's 
   <img alt="Light" src="figs/boxplot_read_nyt_cnn_npr_msnbc.png" width="55%">
 &nbsp; &nbsp; &nbsp; &nbsp;
 </p>
+
+### Code
+
+[`scripts/data_utils.py`](scripts/data_utils.py) cleans and scores the texts. The notebooks that called it and drew the figures above are in the [repository history](https://github.com/notnews/unreadable_news/tree/5669eba/scripts).

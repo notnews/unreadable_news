@@ -1,4 +1,2 @@
 py-readability-metrics
 lexicalrichness
-pyjanitor
-july
