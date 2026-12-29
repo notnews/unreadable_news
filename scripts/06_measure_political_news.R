@@ -120,6 +120,30 @@ chance_easier <- function(earlier, later) {
   wins <- sum(ranks[seq_len(n_after)]) - n_after * (n_after + 1) / 2
   100 * wins / n_after / length(before)
 }
+
+# Suppose a reader can follow every article that scores at or above some limit.
+# Try every limit and return the largest gain in the percent of articles within
+# reach, with the limit and the percent in each year.
+largest_gain <- function(earlier, later) {
+  before <- political$flesch_reading_ease[political$year == earlier]
+  after <- political$flesch_reading_ease[political$year == later]
+  limits <- sort(unique(c(before, after)))
+  within_reach <- function(scores) 100 * (1 - ecdf(scores)(limits))
+  gains <- within_reach(after) - within_reach(before)
+  best <- which.max(gains)
+  c(
+    gain = gains[best],
+    limit = limits[best],
+    before = within_reach(before)[best],
+    after = within_reach(after)[best]
+  )
+}
+reach_peak <- largest_gain(1987, 2000)
+reach_last <- largest_gain(1987, 2006)
+reach_late <- largest_gain(1991, 2006)
+cli::cli_h1("Largest gain in the percent of articles within reach")
+print(rbind(reach_peak, reach_last, reach_late))
+
 year_share <- 100 * summary(lm(flesch_reading_ease ~ factor(year), political))$r.squared
 desk_mean <- function(name) {
   mean(filter(nyt, category == name, year == 2000)$flesch_reading_ease)
@@ -171,6 +195,12 @@ numbers <- c(
   FallWords = one(-base[["2000--2006"]] / 1.015),
   EasierPeak = sprintf("%.0f", chance_easier(1987, 2000)),
   EasierLast = sprintf("%.0f", chance_easier(1987, 2006)),
+  ReachPeak = one(reach_peak[["gain"]]),
+  ReachLast = one(reach_last[["gain"]]),
+  ReachLate = one(reach_late[["gain"]]),
+  ReachLastCeiling = ceiling(reach_last[["gain"]]),
+  ReachLastBefore = one(reach_last[["before"]]),
+  ReachLastAfter = one(reach_last[["after"]]),
   YearShare = one(year_share),
   DeskGap = one(desk_mean("National") - desk_mean("Foreign News")),
   SportsGap = one(desk_mean("Sports") - desk_mean("Foreign News")),
