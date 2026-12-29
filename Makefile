@@ -1,9 +1,9 @@
-.PHONY: restore analysis scores outlets nyt_trend nyt_desks format lint test test_scoring check
+.PHONY: restore analysis scores outlets nyt_trend nyt_desks nyt_mix format lint test test_scoring check
 
 restore:
 	Rscript -e 'renv::restore(prompt = FALSE)'
 
-analysis: outlets nyt_trend nyt_desks
+analysis: outlets nyt_trend nyt_desks nyt_mix
 
 scores:
 	Rscript scripts/01_prepare_scores.R
@@ -16,6 +16,9 @@ nyt_trend: scores
 
 nyt_desks: scores
 	Rscript scripts/04_compare_nyt_desks.R
+
+nyt_mix: scores
+	Rscript scripts/05_compare_nyt_mix.R
 
 format:
 	Rscript -e 'for (dir in c("R", "scripts", "tests")) styler::style_dir(dir)'

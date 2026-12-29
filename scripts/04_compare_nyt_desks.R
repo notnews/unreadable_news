@@ -25,6 +25,12 @@ nyt |>
   summarize_scores(is_sports) |>
   print(width = Inf)
 
+cli::cli_h1("Largest groups among other articles")
+nyt |>
+  filter(!is_soft_news) |>
+  count(category, sort = TRUE) |>
+  print(n = Inf)
+
 # 2. Desks ----
 
 desk_scores <- nyt |>

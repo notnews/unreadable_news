@@ -13,10 +13,12 @@ Imports:
     forcats,
     ggplot2,
     here,
+    purrr,
     ragg,
     readr,
     scales,
     stringr,
+    tibble,
     tidyr
 Suggests:
     lintr,
