@@ -38,7 +38,7 @@ Each row answers a different question. The first describes the average article i
 | Same mix of desks | +2.9 | +1.0 | +23.7% | +8.8% |
 | Same mix of desks and lengths | +2.3 | +0.6 | +20.4% | +7.6% |
 
-Flesch columns are changes in points and MTLD columns are percent changes. 1991 is the first full year after the step in late 1990. The scores rose in every row, and by less than half as much when the comparison starts in 1991. The matched rows leave out articles with no counterpart in the other year. They keep 95% and 84% of articles from 1987 and 2006, and 93% and 81% from 1991 and 2006.
+Flesch columns are changes in points and MTLD columns are percent changes. 1991 is the first full year after the step in late 1990. The scores rose in every row, and by less than half as much when the comparison starts in 1991. The last two rows group articles by desk category, or by desk category and exact word count. Both years give each group the same weight, equal to the smaller of its two article counts. Articles in groups found in only one of the years are left out. The two rows keep 95% and 84% of articles from 1987 and 2006, and 93% and 81% from 1991 and 2006.
 
 ## Data
 

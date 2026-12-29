@@ -74,3 +74,26 @@ test_that("a fixed mix removes a change that comes only from the mix", {
   expect_equal(score_change(scores, c(1, 2))$flesch_change, 10)
   expect_equal(score_change_fixed_mix(scores, c(1, 2), "desk")$flesch_change, 0)
 })
+
+test_that("a fixed mix weights each group by its smaller count", {
+  # Desk a: 3 and 2 articles, up 10. Desk b: 1 and 4, up 40. Desk c: one year only.
+  scores <- tibble::tibble(
+    year = rep(c(1, 2), c(5, 6)),
+    desk = c("a", "a", "a", "b", "c", "a", "a", "b", "b", "b", "b"),
+    flesch_reading_ease = c(20, 20, 20, 20, 90, 30, 30, 60, 60, 60, 60),
+    mtld = flesch_reading_ease
+  )
+  change <- score_change_fixed_mix(scores, c(1, 2), "desk")
+  expect_equal(change$flesch_change, (2 * 10 + 1 * 40) / 3)
+  expect_equal(change$mtld_pct_change, 100)
+  expect_equal(change$coverage_pct, 100 * 10 / 11)
+})
+
+test_that("the README table matches the analysis", {
+  change <- score_change_fixed_mix(nyt, c(1987, 2006), c("category", "terms"))
+  row <- sprintf("| %+.1f |", change$flesch_change)
+  readme <- readLines(here::here("README.md"))
+  line <- grep("^\\| Same mix of desks and lengths", readme, value = TRUE)
+  expect_match(line, row, fixed = TRUE)
+  expect_match(line, sprintf("| %+.1f%% |", change$mtld_pct_change), fixed = TRUE)
+})
