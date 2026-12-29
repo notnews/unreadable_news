@@ -16,6 +16,15 @@ theme_paper <- function() {
 
 save_figure <- function(plot, name, width = 7, height = 4) {
   path <- file.path(figure_dir, paste0(name, ".png"))
-  ggplot2::ggsave(path, plot, width = width, height = height, dpi = 180, bg = "white")
+  # Name the device: ggsave() otherwise picks one by platform and the files differ.
+  ggplot2::ggsave(
+    path,
+    plot,
+    device = ragg::agg_png,
+    width = width,
+    height = height,
+    dpi = 180,
+    bg = "white"
+  )
   cli::cli_alert_success("Wrote {.file figs/{name}.png}")
 }
