@@ -81,6 +81,8 @@ MTLD measures lexical richness using the mean length of sequential words in a te
 
 4. We compare NYT articles with transcripts from CNN (2000&ndash;2022), NPR (2005&ndash;2019) and MSNBC (2003&ndash;2022). The mean Flesch score was 51.06 for the NYT and 68.91 for CNN, a difference of 17.85 points. The outlets cover different years and use different formats. The bars show means and the lines extend one standard deviation above and below each mean.
 
+    Each retained record counts once. We use the archived scores and keep records with more than 100 words and word counts strictly between the 1st and 99th percentiles. We calculate these percentiles separately for the NYT and CNN archives. For NPR we use the combined NPR and CNN archive to set the cutoffs before selecting NPR transcripts. For MSNBC we pool both archives to set the cutoffs, then keep transcripts from 2003 onward. The 25,772 MSNBC records include 122 repeated rows that differ only in their file index. Counting each distinct row once changes mean reading ease from 64.625 to 64.617.
+
 <p align="center">
   <img alt="Mean Flesch Reading Ease by outlet" src="figs/readability_nyt_cnn_npr_msnbc.png" width="48%">
 &nbsp; &nbsp; &nbsp; &nbsp;
@@ -110,7 +112,9 @@ Even the median NYT soft news article (56.07) scores lower on reading ease than 
 
 Between 1987 and 2006, the first and last full years, average reading ease rose 3.53 points and average lexical richness rose 26.9%. Comparing articles from the same desk with exactly the same word count gives smaller increases of 1.79 points and 17.6%.
 
-We averaged scores separately by year for each combination of desk and word count. We gave each combination the same weight in both years, equal to its smaller article count. The comparison includes 52,893 of 94,274 articles in 1987 and 34,920 of 67,859 in 2006. It leaves out articles without a match, so the change in the estimates could reflect both the narrower sample and the weighting.
+The 9,253 combinations of desk name and word count present in both years cover 52,893 of 94,274 retained articles in 1987 and 34,920 of 67,859 in 2006. Among those articles alone, before weighting, reading ease rose 2.96 points and lexical richness rose 21.5%.
+
+We averaged scores separately by year for each combination. We gave each combination the same weight in both years, equal to its smaller article count. The weights sum to 28,540 in each year. The 17.6% increase compares the two weighted means of lexical richness, 90.00 in 1987 and 105.81 in 2006.
 
 ### Reproducing the comparisons
 
