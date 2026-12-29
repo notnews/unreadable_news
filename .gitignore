@@ -4,3 +4,11 @@
 .Rproj.user/
 __pycache__/
 data/build/
+ms/*.aux
+ms/*.bbl
+ms/*.blg
+ms/*.fdb_latexmk
+ms/*.fls
+ms/*.log
+ms/*.out
+ms/*.xdv

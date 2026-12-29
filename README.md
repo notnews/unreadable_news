@@ -40,6 +40,10 @@ Each row answers a different question. The first describes the average article i
 
 Flesch columns are changes in points and MTLD columns are percent changes. 1991 is the first full year after the step in late 1990. The scores rose in every row, and by less than half as much when the comparison starts in 1991. The last two rows group articles by desk category, or by desk category and exact word count. Both years give each group the same weight, equal to the smaller of its two article counts. Articles in groups found in only one of the years are left out. The two rows keep 95% and 84% of articles from 1987 and 2006, and 93% and 81% from 1991 and 2006.
 
+## Note
+
+[Political News Stayed Hard to Read](ms/main.pdf) compares *New York Times* political news with federal reading scores. Articles from the National and Foreign desks were about as hard to read in 2006 as in 1987, and average adult reading scores were flat between 1992 and 2003. `make manuscript` rebuilds the note and needs a TeX installation with `latexmk` and XeLaTeX.
+
 ## Data
 
 | Outlet | Years | Texts analyzed |
@@ -64,6 +68,6 @@ make restore   # install the package versions in renv.lock
 make check     # run the analysis, tests and linter
 ```
 
-`make analysis` alone runs the five numbered files in `scripts/`. They print the numbers quoted above and write the three figures. Shared functions are in `R/`.
+`make analysis` alone runs the six numbered files in `scripts/`. They print the numbers quoted above and write the three figures. Shared functions are in `R/`.
 
 [`scripts/data_utils.py`](scripts/data_utils.py) is the Python code that cleaned and scored the texts, kept as a record of how the scores were made. `make test_scoring` checks it and needs [uv](https://docs.astral.sh/uv/). The cleaner removes digits, parenthetical text and some phrases before colons. The notebooks that called it and plotted the results are in the [history](https://github.com/notnews/unreadable_news/tree/5669eba/scripts).
