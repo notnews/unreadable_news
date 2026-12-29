@@ -1,5 +1,4 @@
-# Read the archived score files. Each reader returns one row per article or
-# transcript with flesch_reading_ease, mtld, terms and year.
+# Read the archived scores and summarize them.
 
 # `extra_columns` is a character vector, named where a column should be renamed.
 # trim_ws is off because desk names are matched exactly as archived.
@@ -25,10 +24,6 @@ drop_extreme_lengths <- function(scores) {
   dplyr::filter(scores, terms > max(100, cutoffs[[1]]), terms < cutoffs[[2]])
 }
 
-extract_year <- function(date) {
-  as.integer(stringr::str_extract(date, "(19|20)\\d{2}"))
-}
-
 read_nyt <- function() {
   desks <- readr::read_csv(desk_file, col_types = "cc", trim_ws = FALSE)
 
@@ -43,40 +38,6 @@ read_nyt <- function() {
       year = as.integer(format(date, "%Y")),
       is_soft_news = category %in% soft_desks | online_section %in% soft_sections
     )
-}
-
-read_cnn <- function() {
-  read_scores("cnn_2000_2021_textstat.csv.gz", "year") |>
-    drop_extreme_lengths() |>
-    # One transcript is dated 3007.
-    dplyr::mutate(year = dplyr::if_else(year == "3007.0", 2007L, as.integer(as.numeric(year))))
-}
-
-# The archive mixes NPR and CNN transcripts, and the length cutoffs come from
-# both. CNN has its own, fuller archive, so only NPR is kept from this one.
-read_npr <- function() {
-  read_scores("npr_cnn_textstat.csv.gz", c("id", "date")) |>
-    drop_extreme_lengths() |>
-    dplyr::filter(stringr::str_starts(id, "NPR")) |>
-    dplyr::mutate(year = extract_year(date))
-}
-
-# The two archives write dates differently, so take only the year. The single
-# record before 2003 is a misdated transcript.
-read_msnbc <- function() {
-  dplyr::bind_rows(
-    read_scores("msnbc2003_2014_textstat.csv.gz", c(date = "Date")),
-    read_scores("msnbc2010_2021_textstat.csv.gz", c(date = "air_date"))
-  ) |>
-    drop_extreme_lengths() |>
-    dplyr::mutate(year = extract_year(date)) |>
-    dplyr::filter(year >= 2003)
-}
-
-read_transcripts <- function() {
-  list(CNN = read_cnn(), NPR = read_npr(), MSNBC = read_msnbc()) |>
-    dplyr::bind_rows(.id = "outlet") |>
-    dplyr::select(outlet, year, flesch_reading_ease, mtld, terms)
 }
 
 # Counts, means and medians of the two main measures by group.

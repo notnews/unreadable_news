@@ -9,9 +9,6 @@ figure_dir <- here::here("figs")
 manuscript_dir <- here::here("ms", "generated")
 
 nyt_file <- file.path(build_dir, "nyt_articles.rds")
-transcript_file <- file.path(build_dir, "transcripts.rds")
-
-outlets <- c("NYT", "CNN", "NPR", "MSNBC")
 
 measure_labels <- c(
   flesch_reading_ease = "Flesch Reading Ease (higher is easier)",

@@ -1,4 +1,4 @@
-# 06_measure_political_news.R
+# 02_measure_political_news.R
 # Did NYT political news get easier to read, and did Americans read better?
 # Writes figs/political_news.png and, in ms/generated/, numbers.tex,
 # robustness.tex and adult_reading.tex.
@@ -11,7 +11,6 @@ source(here::here("R", "scores.R"))
 source(here::here("R", "theme.R"))
 
 nyt <- readRDS(nyt_file)
-transcripts <- readRDS(transcript_file)
 reading <- readr::read_csv(reading_file, show_col_types = FALSE)
 adult_reading <- readr::read_csv(education_file, show_col_types = FALSE)
 political <- filter(nyt, category %in% political_desks)
@@ -163,10 +162,6 @@ cli::cli_h1("Political news by year")
 print(as.data.frame(annual))
 
 in_year <- function(column, y) annual[[column]][annual$year == y]
-shared_years <- 2003:2006
-transcript_mean <- function(name) {
-  mean(filter(transcripts, outlet == name, year %in% shared_years)$flesch_reading_ease)
-}
 base <- robustness[[1]]
 yearly_moves <- abs(diff(annual$flesch[annual$year <= 2006]))
 one <- \(x) sprintf("%.1f", x)
@@ -213,10 +208,7 @@ numbers <- c(
   FallHigh = one(max(-purrr::map_dbl(robustness, "2000--2006"))),
   RisingThree = sprintf("%.0f", rising[["three"]]),
   RisingFive = sprintf("%.0f", rising[["five"]]),
-  RisingTen = sprintf("%.0f", rising[["ten"]]),
-  PoliticalShared = one(mean(filter(political, year %in% shared_years)$flesch_reading_ease)),
-  CnnShared = one(transcript_mean("CNN")),
-  MsnbcShared = one(transcript_mean("MSNBC"))
+  RisingTen = sprintf("%.0f", rising[["ten"]])
 )
 writeLines(
   sprintf("\\newcommand{\\num%s}{%s}", names(numbers), numbers),
