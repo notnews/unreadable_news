@@ -1,24 +1,16 @@
 # Expected values come from the pandas notebooks this analysis replaced, run on
-# the same archives, so they share no code with the readers tested here.
+# the same archive, so they share no code with the reader tested here.
 
 source(here::here("R", "config.R"))
 source(here::here("R", "scores.R"))
 
 nyt <- readRDS(nyt_file)
-transcripts <- readRDS(transcript_file)
 
 test_that("the length filter keeps the same texts as the notebooks", {
   expect_equal(nrow(nyt), 1432094)
-  expect_equal(sum(transcripts$outlet == "CNN"), 284182)
-  expect_equal(sum(transcripts$outlet == "NPR"), 46243)
-  expect_equal(sum(transcripts$outlet == "MSNBC"), 25772)
 })
 
-test_that("outlet means match the notebooks", {
-  means <- summarize_scores(transcripts, outlet)
-  means <- means[match(c("CNN", "NPR", "MSNBC"), means$outlet), ]
-  expect_equal(round(means$flesch_reading_ease_mean, 3), c(68.907, 65.838, 64.625))
-  expect_equal(round(means$mtld_mean, 3), c(85.014, 91.984, 82.983))
+test_that("overall means match the notebooks", {
   expect_equal(round(mean(nyt$flesch_reading_ease), 3), 51.057)
   expect_equal(round(mean(nyt$mtld), 3), 101.607)
 })
@@ -89,13 +81,21 @@ test_that("a fixed mix weights each group by its smaller count", {
   expect_equal(change$coverage_pct, 100 * 10 / 11)
 })
 
-test_that("the README table matches the analysis", {
-  change <- score_change_fixed_mix(nyt, c(1987, 2006), c("category", "terms"))
-  row <- sprintf("| %+.1f |", change$flesch_change)
-  readme <- readLines(here::here("README.md"))
-  line <- grep("^\\| Same mix of desks and lengths", readme, value = TRUE)
-  expect_match(line, row, fixed = TRUE)
-  expect_match(line, sprintf("| %+.1f%% |", change$mtld_pct_change), fixed = TRUE)
+test_that("the README quotes the numbers in the note and the analysis", {
+  readme <- paste(readLines(here::here("README.md")), collapse = "\n")
+  numbers <- readLines(file.path(manuscript_dir, "numbers.tex"))
+  note_value <- function(name) {
+    line <- grep(paste0("\\num", name, "}"), numbers, value = TRUE, fixed = TRUE)
+    sub(".*\\{(.*)\\}$", "\\1", line)
+  }
+  expect_match(readme, paste("later one is easier", note_value("EasierLast"), "percent"))
+  expect_match(readme, paste("gained was", note_value("ReachLast"), "in every 100"))
+  expect_match(readme, paste("largest gain is", note_value("ReachLate")))
+
+  mix <- c("category", "terms")
+  from_1987 <- score_change_fixed_mix(nyt, c(1987, 2006), mix)$flesch_change
+  from_1991 <- score_change_fixed_mix(nyt, c(1991, 2006), mix)$flesch_change
+  expect_match(readme, sprintf("lengths fixed, by %.1f and %.1f", from_1987, from_1991))
 })
 
 test_that("political news gets easier to 2000 and harder after, at both desks", {

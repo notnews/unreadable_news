@@ -1,4 +1,4 @@
-# 06_measure_political_news.R
+# 02_measure_political_news.R
 # Did NYT political news get easier to read, and did Americans read better?
 # Writes figs/political_news.png and, in ms/generated/, numbers.tex,
 # robustness.tex and adult_reading.tex.

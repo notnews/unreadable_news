@@ -1,15 +1,12 @@
-.PHONY: restore analysis scores transcripts nyt_trend nyt_desks nyt_mix political_news manuscript format lint test test_scoring check
+.PHONY: restore analysis scores nyt_trend nyt_desks nyt_mix political_news manuscript format lint test test_scoring check
 
 restore:
 	Rscript -e 'renv::restore(prompt = FALSE)'
 
-analysis: transcripts nyt_trend nyt_desks nyt_mix political_news
+analysis: nyt_trend nyt_desks nyt_mix political_news
 
 scores:
 	Rscript scripts/01_prepare_scores.R
-
-transcripts: scores
-	Rscript scripts/02_summarize_transcripts.R
 
 nyt_trend: scores
 	Rscript scripts/03_plot_nyt_trend.R
@@ -21,7 +18,7 @@ nyt_mix: scores
 	Rscript scripts/05_compare_nyt_mix.R
 
 political_news: scores
-	Rscript scripts/06_measure_political_news.R
+	Rscript scripts/02_measure_political_news.R
 
 manuscript: political_news
 	cd ms && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex

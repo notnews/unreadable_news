@@ -2,8 +2,8 @@ Package: unreadablenews
 Type: Project
 Title: How Readable Is American News?
 Version: 0.1.0
-Description: Analysis of readability and lexical richness scores for New York
-    Times articles and CNN, NPR and MSNBC transcripts.
+Description: Analysis of the readability of New York Times articles and the
+    reading ability of Americans.
 Encoding: UTF-8
 Depends:
     R (>= 4.3)
