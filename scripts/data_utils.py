@@ -15,7 +15,7 @@ def clean_transcripts(text):
     * Remove digits.
     * Remove backslashes.
     * Replace dashes and hyphens with spaces.
-    * Remove asterisks and the text between them.
+    * Remove spans between asterisks that contain no spaces.
     * Remove extra white spaces.
     * Convert the text to lowercase.
     """
@@ -82,7 +82,8 @@ def terms(text):
     r = Readability(text)
     try:
         return r.statistics()["num_words"]
-    except ReadabilityException:
+    except ZeroDivisionError:
+        # statistics() divides by the number of words.
         return np.nan
 
 
