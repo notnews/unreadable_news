@@ -37,7 +37,7 @@ Lexical richness stepped up at all ten of the largest desk groups, by 4 to 16 po
 
 We keep texts of more than 100 words whose length falls strictly between the 1st and 99th percentiles of their archive. The two MSNBC archives are pooled to set the percentiles. The NPR percentiles come from an archive that also contains CNN transcripts.
 
-`data/*_textstat.csv.gz` holds one row of scores per text. The original texts are not included. In these files the `fog` and `smog` columns are swapped: `fog` holds SMOG and `smog` holds Gunning Fog. The analysis uses neither.
+`data/*_textstat.csv.gz` holds one row of scores per text. The original texts behind these scores are not included. The `*_2_textstat.csv.gz` files and the `data/*.db` databases cover a separate set of online stories, mostly from 2022, which this analysis does not use. In these files the `fog` and `smog` columns are swapped: `fog` holds SMOG and `smog` holds Gunning Fog. The analysis uses neither.
 
 [`data/reference/nyt_desks.csv`](data/reference/nyt_desks.csv) groups 336 spellings of NYT desk names into 25 categories. An article is soft news if its desk or online section is on the lists in [`R/config.R`](R/config.R).
 
