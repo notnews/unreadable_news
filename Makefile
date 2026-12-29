@@ -1,0 +1,29 @@
+.PHONY: restore analysis scores outlets nyt_trend nyt_desks format lint test check
+
+restore:
+	Rscript -e 'renv::restore(prompt = FALSE)'
+
+analysis: outlets nyt_trend nyt_desks
+
+scores:
+	Rscript scripts/01_prepare_scores.R
+
+outlets: scores
+	Rscript scripts/02_compare_outlets.R
+
+nyt_trend: scores
+	Rscript scripts/03_plot_nyt_trend.R
+
+nyt_desks: scores
+	Rscript scripts/04_compare_nyt_desks.R
+
+format:
+	Rscript -e 'for (dir in c("R", "scripts", "tests")) styler::style_dir(dir)'
+
+lint:
+	Rscript -e 'lints <- lapply(c("R", "scripts", "tests"), lintr::lint_dir); print(lints); quit(status = sum(lengths(lints)) > 0)'
+
+test: analysis
+	Rscript -e 'testthat::test_dir("tests/testthat", stop_on_failure = TRUE)'
+
+check: lint test
