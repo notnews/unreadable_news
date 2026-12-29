@@ -1,8 +1,2 @@
 py-readability-metrics
 lexicalrichness
-pyjanitor
-july
-pandas>=2
-textstat
-seaborn
-statsmodels
