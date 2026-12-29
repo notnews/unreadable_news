@@ -1,15 +1,15 @@
-.PHONY: restore analysis scores outlets nyt_trend nyt_desks nyt_mix political_news manuscript format lint test test_scoring check
+.PHONY: restore analysis scores transcripts nyt_trend nyt_desks nyt_mix political_news manuscript format lint test test_scoring check
 
 restore:
 	Rscript -e 'renv::restore(prompt = FALSE)'
 
-analysis: outlets nyt_trend nyt_desks nyt_mix political_news
+analysis: transcripts nyt_trend nyt_desks nyt_mix political_news
 
 scores:
 	Rscript scripts/01_prepare_scores.R
 
-outlets: scores
-	Rscript scripts/02_compare_outlets.R
+transcripts: scores
+	Rscript scripts/02_summarize_transcripts.R
 
 nyt_trend: scores
 	Rscript scripts/03_plot_nyt_trend.R
