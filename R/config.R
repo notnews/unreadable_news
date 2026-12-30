@@ -8,6 +8,9 @@ build_dir <- here::here("data", "build")
 figure_dir <- here::here("figs")
 manuscript_dir <- here::here("ms", "generated")
 
+# Scores of the articles that scripts/rescore_nyt.py repaired.
+correction_file <- here::here("data", "nyt_corrected_scores.csv.gz")
+
 nyt_file <- file.path(build_dir, "nyt_articles.rds")
 
 measure_labels <- c(

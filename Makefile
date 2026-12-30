@@ -33,7 +33,7 @@ test: analysis
 	Rscript -e 'testthat::test_dir("tests/testthat", stop_on_failure = TRUE)'
 
 test_scoring:
-	uv run --no-project --with-requirements requirements.txt python -m nltk.downloader -q punkt punkt_tab
-	uv run --no-project --with-requirements requirements.txt python scripts/test_data_utils.py
+	uv run --no-project --python 3.11 --with-requirements requirements.txt python -m nltk.downloader -q punkt
+	uv run --no-project --python 3.11 --with-requirements requirements.txt python scripts/test_data_utils.py
 
 check: lint test

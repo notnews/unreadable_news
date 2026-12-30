@@ -63,13 +63,15 @@ Over the previous century, newspapers had moved away from readers. Stories in th
 
 \section*{Data and Measures}
 
-The \emph{Times} scores cover \numArticlesAll{} articles published from January 1987 through June 19, 2007. The dates match those of the New York Times Annotated Corpus \citep{sandhaus2008}. We have each article's scores, date, desk, online section and length, but not its text. We leave out articles of 100 words or fewer and those in the shortest and longest 1 percent. We count as political news the \numArticlesPolitical{} articles from the National and Foreign desks. These desks also cover crime, disasters and other events that are not strictly political, and some political stories ran elsewhere. We therefore also report a wider group of desks and a definition based on online sections.
+The \emph{Times} scores cover \numArticlesAll{} articles published from January 1987 through June 19, 2007. The dates match those of the New York Times Annotated Corpus \citep{sandhaus2008}. We leave out articles of 100 words or fewer and those in the shortest and longest 1 percent. We count as political news the \numArticlesPolitical{} articles from the National and Foreign desks. These desks also cover crime, disasters and other events that are not strictly political, and some political stories ran elsewhere. We therefore also report a wider group of desks and a definition based on online sections.
+
+The archive did not store text the same way throughout, and we repaired two differences before scoring. Through October 21, 1990, most articles hold their opening paragraph twice. We removed the second copy wherever it exactly repeated the first. From October 22, 1990 through July 31, 1996, quotation marks are stored as a character that the scoring software counts as a word, which makes articles look easier than they are. We replaced it with the form used in the other years. The repairs changed \numRepaired{} of the articles we analyze, \numRepairedPolitical{} of them political news. They matter. A measure of vocabulary richness \citep{mccarthy2010}, compared over the 60 days before and after October 22, 1990, jumps by \numRichnessJumpArchived{} points in the archive and by \numRichnessJumpRepaired{} after the repairs. For the ease of political news, the difference falls from \numEaseJumpArchived{} points to \numEaseJumpRepaired{}.
 
 We measure ease with the Flesch Reading Ease score \citep{flesch1948}:
 \[
 206.835 - 1.015 \times \frac{\text{words}}{\text{sentences}} - 84.6 \times \frac{\text{syllables}}{\text{words}} .
 \]
-Higher scores mean shorter sentences and shorter words. One point is worth about one word per sentence, holding word length fixed. The score knows nothing about whether a word is familiar, whether an argument is clear or what the reader already knows. Measures built for political text use more information, including how rare words are \citep{benoit2019}, but they need the text itself.
+Higher scores mean shorter sentences and shorter words. One point is worth about one word per sentence, holding word length fixed. The score knows nothing about whether a word is familiar, whether an argument is clear or what the reader already knows. Measures built for political text use more information, including how rare words are \citep{benoit2019}. We have not applied them here.
 
 We take reading ability from two federal assessments. The adult literacy surveys tested prose literacy, the ability to use continuous text such as news stories, in 1992 and 2003 \citep{nces2007naal}. The long-term trend assessment tested the reading of 17-year-olds seven times between 1988 and 2004 in a constant format \citep{nces2013ltt}. Both use scales from 0 to 500, but the two scales are not the same, so we compare each only with itself.
 
@@ -77,9 +79,32 @@ We take reading ability from two federal assessments. The adult literacy surveys
 
 Political news rose from \numFleschFirst{} on the Flesch scale in 1987 to \numFleschPeak{} in 2000, a gain of \numRise{} points (Figure~\ref{fig:trend}, top). By 2006 it had fallen by \numFall{} points, to \numFleschLast{}. If word length had stayed the same, the rise would amount to sentences about \numRiseWords{} words shorter, and the fall to sentences about \numFallWords{} words longer. Neither path was smooth. The score had already reached \numFleschNinetySix{} in 1996 and dropped for two years before returning to that level.
 
-These changes are small. A randomly chosen political article from 2000 was easier than one from 1987 \numEasierPeak{} percent of the time, where 50 percent would mean no change. For 2006 against 1987 the figure is \numEasierLast{} percent. The year of publication accounts for \numYearShare{} percent of the variation in scores across articles. Differences within a single year were larger: in 2000, stories from the National desk averaged \numDeskGap{} points easier than those from the Foreign desk, and Sports stories \numSportsGap{} points easier. The rise is too large to be ordinary fluctuation, since the average moved by \numMoveMean{} points in a typical year and never by more than \numMoveMax{}. The later fall stands out less. A regular reader is unlikely to have noticed either.
+These changes are small. A randomly chosen political article from 2000 was easier than one from 1987 \numEasierPeak{} percent of the time, where 50 percent would mean no change. For 2006 against 1987 the figure is \numEasierLast{} percent. The year of publication accounts for \numYearShare{} percent of the variation in scores across articles. Differences within a single year were larger: in 2000, stories from the National desk averaged \numDeskGap{} points easier than those from the Foreign desk, and Sports stories \numSportsGap{} points easier. The rise is too large to be ordinary fluctuation, since the average moved by \numMoveMean{} points in a typical year and never by more than \numMoveMax{}. The later fall stands out less. A regular reader is unlikely to have noticed either. Table~\ref{tab:openings} shows how a typical article began in each year.
 
-The same change can be put in terms of what a reader can reach. Suppose a person can follow every article that scores above some limit and none below it. We do not know anyone's limit, so we try them all and look for the reader who gained the most. Between 1987 and 2006 that reader went from being able to follow \numReachLastBefore{} percent of political articles to \numReachLastAfter{} percent, a gain of \numReachLast{} in every 100. No other reader gained more. From 1991 the largest gain is \numReachLate{} in 100. Between 1987 and 2000 it was larger, \numReachPeak{} in 100, and some of that may come from the break in the archive described below. Real readers do not have sharp limits, and the Flesch score captures only part of what makes an article hard, so these figures describe the text and do not measure comprehension.
+% The openings come from scripts/pick_typical_openings.py, first in each year.
+\begin{table}[t]
+\centering
+\caption{How Typical Political Articles Began}
+\label{tab:openings}
+\small
+\begin{tabular}{@{}p{0.96\textwidth}@{}}
+\toprule
+\textbf{1987.} Richard Arrington Jr., this city's first black Mayor, handily defeated three rivals Tuesday to win election to his third four-year term, burnishing his image as a power in Alabama politics and a proved vote-getter. The 53-year-old Democrat received 64 percent of the vote in the nonpartisan election. Unofficial returns showed Mr.~Arrington with 51,850 votes, far ahead of his closest rival, Robert McKee, a white lawyer, who had 28,642 votes.\\
+\addlinespace
+\textbf{2000.} Crowds build ever so slowly around Zensaku Sakurai, a sidewalk crusader who berates Japan's leaders for what he calls their arrogance, corruption and failure to serve the needs of real people. Political apathy has long been the norm in this country. But with Mr.~Sakurai's followers brandishing political banners and charts that purport to track the failings of members of Parliament, people stop one by one to listen these days.\\
+\addlinespace
+\textbf{2006.} China cut off oil exports to North Korea in September during heightened tension over North Korea's nuclear and missile programs, Chinese trade statistics show. The unusual move---the figures show China sold no crude oil at all to its neighbor in September---reduced sales for the year by about 7 percent from the similar period in 2005. China's oil exports to North Korea, though uneven, had been averaging about 12,300 barrels a day.\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{minipage}{0.96\textwidth}
+\footnotesize
+\emph{Notes:} Each passage opens an article of 500 to 1,000 words that scores within half a point of its year's mean. Among those articles, a program chose the opening closest to their average in sentence and word length, leaving out roundups of short items. Sources: \emph{The New York Times}, ``Birmingham Mayor Easily Defeats 3,'' October 15, 1987; ``Lone Voice No Longer, a Japanese Gadfly Catches On,'' June 18, 2000; ``China May Be Using Oil to Press North Korea,'' October 31, 2006.
+\end{minipage}
+\end{table}
+
+The same change can be put in terms of what a reader can reach. Suppose a person can follow every article that scores above some limit and none below it. We do not know anyone's limit, so we try them all and look for the reader who gained the most. Between 1987 and 2006 that reader went from being able to follow \numReachLastBefore{} percent of political articles to \numReachLastAfter{} percent, a gain of \numReachLast{} in every 100. No other reader gained more. Starting from 1991, the largest gain is also about \numReachLate{} in 100. Between 1987 and 2000 it was larger, \numReachPeak{} in 100. Real readers do not have sharp limits, and the Flesch score captures only part of what makes an article hard, so these figures describe the text and do not measure comprehension.
 
 \begin{figure}[t]
 \centering
@@ -88,7 +113,7 @@ The same change can be put in terms of what a reader can reach. Suppose a person
 \label{fig:trend}
 \end{figure}
 
-Table~\ref{tab:robust} shows how the change depends on the choices we made. It varies the statistic, the definition of political news, and the mix of desks and article lengths. In all \numVersions{} versions political news became easier between 1987 and 2000 and harder between 2000 and 2006. The size of the fall varies more, from \numFallLow{} points at the Foreign desk to \numFallHigh{} at the National desk. The two desks also differ in the balance: since 1991, foreign news has become easier on net and national news harder.
+Table~\ref{tab:robust} shows how the change depends on the choices we made. It varies the statistic, the definition of political news, and the mix of desks and article lengths. In all \numVersions{} versions political news became easier between 1987 and 2000 and harder between 2000 and 2006. The size of the fall varies more, from \numFallLow{} points at the Foreign desk to \numFallHigh{} at the National desk. The two desks also differ in the balance. Since 1991 foreign news has become easier on net, while national news ended about where it began.
 
 \begin{table}[t]
 \centering
@@ -104,11 +129,11 @@ Table~\ref{tab:robust} shows how the change depends on the choices we made. It v
 \end{minipage}
 \end{table}
 
-The starting year matters more than any of these choices. Measured from 1987, political news ends \numNet{} points easier. Measured from 1991, it ends only \numNetLate{} points easier, and the \numVersions{} versions range from $\numNetLateLow$ to $+\numNetLateHigh$. The reason to look at 1991 is a break in the archive. Between August and November 1990, a measure of vocabulary richness \citep{mccarthy2010} jumps at all ten of the paper's largest groups of desks. A change that sudden and that widespread looks more like a change in how articles were stored than in how they were written. We do not yet know its cause or how much it affected the Flesch scores. The rise does not depend on it entirely: from 1991 to 2000, political news still gained \numRiseLate{} points.
+The starting year makes little difference. Political news ends \numNet{} points easier than in 1987 and \numNetLate{} points easier than in 1991. Across the \numVersions{} versions, the net change ranges from $+\numNetLow$ to $+\numNetHigh$ points from 1987 and from \numNetLateLow{} to $+\numNetLateHigh$ from 1991. Without the repairs to the archive, the two gains would have been \numNetArchived{} and \numNetLateArchived{}, and the choice of starting year would have seemed to matter. The mix of articles also shifted. In the two months before August 1, 1996, \numBriefsBefore{} percent of foreign articles ran under 200 words; in the two months after, \numBriefsAfter{} percent did. Holding the mix of desks and lengths fixed, the net gain is \numNetMix{} points from 1987 and \numNetMixLate{} from 1991.
 
-Choosing 2000 also matters, because it is the highest year. We therefore fit a line to the monthly means in every window of a given length, starting a new window each month. Political news became easier in \numRisingThree{} percent of three-year windows, \numRisingFive{} percent of five-year windows and \numRisingTen{} percent of ten-year windows. A steady trend would push these shares toward 100 percent, especially in the longest windows. The record is better described as a rise followed by a partial reversal.
+Choosing 2000 as the turning point does matter, because it is the highest year. We therefore fit a line to the monthly means in every window of a given length, starting a new window each month. Political news became easier in \numRisingThree{} percent of three-year windows, \numRisingFive{} percent of five-year windows and \numRisingTen{} percent of ten-year windows. A steady trend would push these shares toward 100 percent, especially in the longest windows. The record is better described as a rise followed by a partial reversal.
 
-Two other changes affected readers. The archive holds half as many National and Foreign articles in 2006 (\numArticlesLast{}) as in 1987 (\numArticlesFirst{}), and the average article grew from \numWordsFirst{} to \numWordsLast{} words. The average article scored as slightly easier but took longer to read.
+Two other changes affected readers. The archive holds far fewer National and Foreign articles in 2006 (\numArticlesLast{}) than in 1987 (\numArticlesFirst{}), and the average article grew from \numWordsFirst{} to \numWordsLast{} words. The average article scored as slightly easier but took longer to read.
 
 \section*{Reading Ability Did Not Improve}
 
@@ -142,11 +167,11 @@ It is unlikely that the gap closed for most people. In 2003, 43 percent of adult
 
 \section*{Limits}
 
-Four limits bear on the conclusion. First, this is one newspaper, and an unusually demanding one. Local papers and television reached many people who never read the \emph{Times}. Second, the 1990 break makes comparisons with earlier years provisional. Comparing the text of articles from before and after the break would show whether the archive or the writing changed. Third, the Flesch score does not measure understanding. Two stories with the same score can differ in what they teach. In a recent experiment, common styles of political coverage left people recalling less of the key information than a style that put policy and democratic norms first \citep{trexler2026}. Fourth, adults were tested only twice, in 1992 and 2003, so we cannot follow adult ability year by year or match it to the peak in 2000.
+Four limits bear on the conclusion. First, this is one newspaper, and an unusually demanding one. Local papers and television reached many people who never read the \emph{Times}. Second, we repaired the two storage differences we found, but the archive may hold others. Third, the Flesch score does not measure understanding. Two stories with the same score can differ in what they teach. In a recent experiment, common styles of political coverage left people recalling less of the key information than a style that put policy and democratic norms first \citep{trexler2026}. Fourth, adults were tested only twice, in 1992 and 2003, so we cannot follow adult ability year by year or match it to the peak in 2000.
 
 \section*{Conclusion}
 
-Political news in the \emph{Times} was about as hard to read in 2006 as in 1987. Small gains in the 1990s were half gone by the end. Over roughly the same years the average American adult read no better, and adults with a given amount of schooling read worse. Neither side moved enough to suggest that the gap closed.
+Political news in the \emph{Times} was about as hard to read in 2006 as in 1987. More than half of the small gain of the 1990s was gone by the end. Over roughly the same years the average American adult read no better, and adults with a given amount of schooling read worse. Neither side moved enough to suggest that the gap closed.
 
 More schooling is often expected to produce a public better able to follow politics. In these data, attainment rose and average reading ability did not. If political news is meant to reach most citizens, writers cannot count on readers to close the distance. The next step is to test comprehension directly: give people political articles from different years and ask what they understood.
 
