@@ -1,4 +1,4 @@
-.PHONY: restore analysis scores nyt_trend nyt_desks nyt_mix political_news manuscript format lint test test_scoring check
+.PHONY: restore analysis scores nyt_trend nyt_desks nyt_mix political_news manuscript format lint test nltk_data test_scoring check
 
 restore:
 	Rscript -e 'renv::restore(prompt = FALSE)'
@@ -32,8 +32,18 @@ lint:
 test: analysis
 	Rscript -e 'testthat::test_dir("tests/testthat", stop_on_failure = TRUE)'
 
-test_scoring:
-	uv run --no-project --python 3.11 --with-requirements requirements.txt python -m nltk.downloader -q punkt
-	uv run --no-project --python 3.11 --with-requirements requirements.txt python scripts/test_data_utils.py
+# NLTK 3.7 reproduces the archived scores but loads this model with pickle, which
+# can run code. Fetch it from a fixed commit and check it before use.
+punkt = data/build/nltk_data/tokenizers/punkt.zip
+punkt_url = https://raw.githubusercontent.com/nltk/nltk_data/1d3c34b4cfd6059986bf4bc604e5929335ab92ff/packages/tokenizers/punkt.zip
+punkt_sha256 = 51c3078994aeaf650bfc8e028be4fb42b4a0d177d41c012b6a983979653660ec
+
+nltk_data:
+	mkdir -p $(dir $(punkt))
+	test -f $(punkt) || curl -sSfL -o $(punkt) $(punkt_url)
+	echo "$(punkt_sha256)  $(punkt)" | shasum -a 256 -c - || { rm -f $(punkt); exit 1; }
+
+test_scoring: nltk_data
+	NLTK_DATA=$(CURDIR)/data/build/nltk_data uv run --no-project --python 3.11 --with-requirements requirements.txt python scripts/test_data_utils.py
 
 check: lint test
