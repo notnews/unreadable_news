@@ -42,6 +42,8 @@ nltk_data:
 	mkdir -p $(dir $(punkt))
 	test -f $(punkt) || curl -sSfL -o $(punkt) $(punkt_url)
 	echo "$(punkt_sha256)  $(punkt)" | shasum -a 256 -c - || { rm -f $(punkt); exit 1; }
+	@# NLTK prefers an unpacked copy anywhere on its path to a zipped one here.
+	unzip -qo $(punkt) -d $(dir $(punkt))
 
 test_scoring: nltk_data
 	NLTK_DATA=$(CURDIR)/data/build/nltk_data uv run --no-project --python 3.11 --with-requirements requirements.txt python scripts/test_data_utils.py
