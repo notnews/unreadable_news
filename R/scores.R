@@ -5,8 +5,12 @@
 read_scores <- function(file, extra_columns) {
   readr::read_csv(
     file.path(score_dir, file),
-    col_select = dplyr::all_of(c(extra_columns, "flesch_reading_ease", "mtld", "terms")),
+    # The first column has no name; it is the article's row in the archive.
+    col_select = dplyr::all_of(
+      c(row = "...1", extra_columns, "flesch_reading_ease", "mtld", "terms")
+    ),
     col_types = readr::cols(
+      ...1 = "i",
       flesch_reading_ease = "d",
       mtld = "d",
       terms = "d",
@@ -24,13 +28,27 @@ drop_extreme_lengths <- function(scores) {
   dplyr::filter(scores, terms > max(100, cutoffs[[1]]), terms < cutoffs[[2]])
 }
 
-read_nyt <- function() {
+# Replace the scores of articles that the archive stored inconsistently. Through
+# October 21, 1990 most articles hold their opening paragraph twice. From then
+# through July 1996 they use a quotation mark that the scorer counts as a word.
+correct_scores <- function(scores) {
+  corrected <- readr::read_csv(correction_file, col_types = "iddd")
+  dplyr::rows_update(scores, corrected, by = "row", unmatched = "ignore")
+}
+
+# `corrected = FALSE` gives the scores as archived.
+read_nyt <- function(corrected = TRUE) {
   desks <- readr::read_csv(desk_file, col_types = "cc", trim_ws = FALSE)
 
-  read_scores(
+  scores <- read_scores(
     "nyt_1987_2007_textstat.csv.gz",
     c(news_desk = "News Desk", online_section = "Online Section", "date")
-  ) |>
+  )
+  if (corrected) {
+    scores <- correct_scores(scores)
+  }
+
+  scores |>
     drop_extreme_lengths() |>
     dplyr::left_join(desks, by = "news_desk", relationship = "many-to-one") |>
     dplyr::mutate(

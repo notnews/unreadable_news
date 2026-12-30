@@ -1,7 +1,8 @@
 # 02_measure_political_news.R
 # Did NYT political news get easier to read, and did Americans read better?
 # Writes figs/political_news.png and, in ms/generated/, numbers.tex,
-# robustness.tex and adult_reading.tex.
+# robustness.tex and adult_reading.tex. Also writes data/build/political_scores.csv,
+# which pick_typical_openings.py reads.
 
 library(dplyr, warn.conflicts = FALSE)
 library(ggplot2)
@@ -15,6 +16,9 @@ reading <- readr::read_csv(reading_file, show_col_types = FALSE)
 adult_reading <- readr::read_csv(education_file, show_col_types = FALSE)
 political <- filter(nyt, category %in% political_desks)
 dir.create(manuscript_dir, showWarnings = FALSE, recursive = TRUE)
+political |>
+  select(row, year, flesch = flesch_reading_ease, terms) |>
+  readr::write_csv(file.path(build_dir, "political_scores.csv"))
 
 # 1. The change under different choices ----
 
@@ -148,7 +152,42 @@ desk_mean <- function(name) {
   mean(filter(nyt, category == name, year == 2000)$flesch_reading_ease)
 }
 
-# 4. Numbers for the text ----
+# 4. Repairs to the archive ----
+
+# The archive changed how it stored articles on this day.
+format_change <- as.Date("1990-10-22")
+archived <- read_nyt(corrected = FALSE)
+archived_political <- filter(archived, category %in% political_desks)
+corrected_rows <- readr::read_csv(correction_file, col_types = "iddd")$row
+
+# Mean score in the 60 days from a date minus the mean in the 60 days before it.
+jump_at <- function(articles, day, measure) {
+  days <- as.integer(articles$date - day)
+  scores <- articles[[measure]]
+  mean(scores[days >= 0 & days < 60]) - mean(scores[days >= -60 & days < 0])
+}
+
+jumps <- c(
+  mtld_archived = jump_at(archived, format_change, "mtld"),
+  mtld_repaired = jump_at(nyt, format_change, "mtld"),
+  political_archived = jump_at(archived_political, format_change, "flesch_reading_ease"),
+  political_repaired = jump_at(political, format_change, "flesch_reading_ease")
+)
+archived_change <- change_in(archived_political)
+
+# Very short foreign items almost vanish when quotation marks change back.
+brief_share <- political |>
+  filter(category == "Foreign News", date >= "1996-06-01", date < "1996-10-01") |>
+  mutate(is_after = date >= "1996-08-01") |>
+  summarize(pct = 100 * mean(terms < 200), .by = is_after) |>
+  arrange(is_after) |>
+  pull(pct)
+cli::cli_h1("Jump on October 22, 1990, as archived and repaired")
+print(jumps)
+cli::cli_h1("Change in political news as archived")
+print(archived_change)
+
+# 5. Numbers for the text ----
 
 annual <- political |>
   summarize(
@@ -202,20 +241,35 @@ numbers <- c(
   MoveMean = one(mean(yearly_moves)),
   MoveMax = one(max(yearly_moves)),
   Versions = length(robustness),
+  NetLow = one(min(purrr::map_dbl(robustness, "1987--2006"))),
+  NetHigh = one(max(purrr::map_dbl(robustness, "1987--2006"))),
   NetLateLow = one(min(purrr::map_dbl(robustness, "1991--2006"))),
   NetLateHigh = one(max(purrr::map_dbl(robustness, "1991--2006"))),
   FallLow = one(min(-purrr::map_dbl(robustness, "2000--2006"))),
   FallHigh = one(max(-purrr::map_dbl(robustness, "2000--2006"))),
   RisingThree = sprintf("%.0f", rising[["three"]]),
   RisingFive = sprintf("%.0f", rising[["five"]]),
-  RisingTen = sprintf("%.0f", rising[["ten"]])
+  RisingTen = sprintf("%.0f", rising[["ten"]]),
+  FleschNinetyOne = one(in_year("flesch", 1991)),
+  Repaired = count(sum(nyt$row %in% corrected_rows)),
+  RepairedPolitical = count(sum(political$row %in% corrected_rows)),
+  RichnessJumpArchived = one(jumps[["mtld_archived"]]),
+  RichnessJumpRepaired = one(jumps[["mtld_repaired"]]),
+  EaseJumpArchived = one(jumps[["political_archived"]]),
+  EaseJumpRepaired = one(jumps[["political_repaired"]]),
+  BriefsBefore = sprintf("%.0f", brief_share[1]),
+  BriefsAfter = sprintf("%.0f", brief_share[2]),
+  NetMix = one(robustness[["Same mix of desks and lengths"]][["1987--2006"]]),
+  NetMixLate = one(robustness[["Same mix of desks and lengths"]][["1991--2006"]]),
+  NetArchived = one(archived_change[["1987--2006"]]),
+  NetLateArchived = one(archived_change[["1991--2006"]])
 )
 writeLines(
   sprintf("\\newcommand{\\num%s}{%s}", names(numbers), numbers),
   file.path(manuscript_dir, "numbers.tex")
 )
 
-# 5. Tables ----
+# 6. Tables ----
 
 write_table <- function(table, name, align) {
   knitr::kable(table, "latex", booktabs = TRUE, escape = FALSE, align = align, linesep = "") |>
@@ -233,7 +287,7 @@ adult_reading |>
   ) |>
   write_table("adult_reading.tex", c("l", "r", "r", "r"))
 
-# 6. Figure ----
+# 7. Figure ----
 
 panels <- c(
   text = "Ease of NYT political news (Flesch, higher is easier)",

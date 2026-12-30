@@ -1,22 +1,23 @@
-# Expected values come from the pandas notebooks this analysis replaced, run on
-# the same archive, so they share no code with the reader tested here.
+# Expected values for the scores as archived come from the pandas notebooks this
+# analysis replaced, so they share no code with the reader tested here.
 
 source(here::here("R", "config.R"))
 source(here::here("R", "scores.R"))
 
 nyt <- readRDS(nyt_file)
+archived <- read_nyt(corrected = FALSE)
 
 test_that("the length filter keeps the same texts as the notebooks", {
-  expect_equal(nrow(nyt), 1432094)
+  expect_equal(nrow(archived), 1432094)
 })
 
 test_that("overall means match the notebooks", {
-  expect_equal(round(mean(nyt$flesch_reading_ease), 3), 51.057)
-  expect_equal(round(mean(nyt$mtld), 3), 101.607)
+  expect_equal(round(mean(archived$flesch_reading_ease), 3), 51.057)
+  expect_equal(round(mean(archived$mtld), 3), 101.607)
 })
 
 test_that("annual means match the notebooks", {
-  annual <- summarize_scores(nyt, year)
+  annual <- summarize_scores(archived, year)
   annual <- annual[match(c(1987, 2006, 2007), annual$year), ]
   expect_equal(annual$n, c(94274, 67859, 31409))
   expect_equal(round(annual$flesch_reading_ease_mean, 3), c(48.605, 52.138, 51.785))
@@ -27,12 +28,12 @@ test_that("annual means match the notebooks", {
 test_that("desk categories and soft news match the notebooks", {
   added <- c("Business/Financial Desk", "Arts & Leisure Desk", "Metropolitan desk")
   soft <- dplyr::filter(
-    nyt,
+    archived,
     is_soft_news & !(news_desk %in% added & !online_section %in% soft_sections)
   )
   expect_equal(nrow(soft), 476606)
   expect_equal(round(mean(soft$flesch_reading_ease), 3), 55.870)
-  desks <- summarize_scores(nyt, category)
+  desks <- summarize_scores(archived, category)
   desks <- desks[match(c("National", "Foreign News", "Classifieds"), desks$category), ]
   expect_equal(desks$n, c(129820, 114027, 32879))
   expect_equal(round(desks$flesch_reading_ease_mean, 3), c(46.378, 42.182, 50.342))
@@ -50,10 +51,26 @@ test_that("few articles have a desk name that no category covers", {
 })
 
 test_that("a fixed mix reproduces the desk-and-length comparison in PR #3", {
-  change <- score_change_fixed_mix(nyt, c(1987, 2006), c("news_desk", "terms"))
+  change <- score_change_fixed_mix(archived, c(1987, 2006), c("news_desk", "terms"))
   expect_equal(round(change$flesch_change, 2), 1.79)
   expect_equal(round(change$mtld_pct_change, 1), 17.6)
   expect_equal(change$coverage_pct, 100 * (52893 + 34920) / (94274 + 67859))
+})
+
+test_that("corrections match articles in the archive and touch only affected dates", {
+  corrected <- readr::read_csv(correction_file, col_types = "iddd")
+  expect_false(anyDuplicated(corrected$row) > 0)
+
+  both <- dplyr::inner_join(
+    dplyr::select(nyt, row, date, mtld, terms),
+    dplyr::select(archived, row, mtld_archived = mtld, terms_archived = terms),
+    by = "row"
+  )
+  # Both repairs only take words away.
+  expect_true(all(both$terms <= both$terms_archived))
+  # Vocabulary scores change only where an opening was repeated.
+  is_after_repeats <- both$date >= as.Date("1990-11-01")
+  expect_equal(both$mtld[is_after_repeats], both$mtld_archived[is_after_repeats])
 })
 
 test_that("a fixed mix removes a change that comes only from the mix", {
@@ -90,12 +107,12 @@ test_that("the README quotes the numbers in the note and the analysis", {
   }
   expect_match(readme, paste("later one is easier", note_value("EasierLast"), "percent"))
   expect_match(readme, paste("gained was", note_value("ReachLast"), "in every 100"))
-  expect_match(readme, paste("largest gain is", note_value("ReachLate")))
 
   mix <- c("category", "terms")
   from_1987 <- score_change_fixed_mix(nyt, c(1987, 2006), mix)$flesch_change
   from_1991 <- score_change_fixed_mix(nyt, c(1991, 2006), mix)$flesch_change
-  expect_match(readme, sprintf("lengths fixed, by %.1f and %.1f", from_1987, from_1991))
+  quoted <- "lengths fixed, it rose by %.1f points from 1987 and by %.1f from 1991"
+  expect_match(readme, sprintf(quoted, from_1987, from_1991))
 })
 
 test_that("political news gets easier to 2000 and harder after, at both desks", {

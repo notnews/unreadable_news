@@ -1,6 +1,6 @@
 # 05_compare_nyt_mix.R
 # How does the change in NYT scores depend on which articles are compared?
-# Prints the table in the README. Writes no files.
+# Prints the comparison quoted in the README. Writes no files.
 
 library(dplyr, warn.conflicts = FALSE)
 
@@ -12,7 +12,7 @@ nyt <- readRDS(nyt_file)
 # 1. Versions of the change ----
 
 # 1987 and 2006 are the first and last full years. 1991 is the first full year
-# after the step in late 1990.
+# after the archive changed format in October 1990.
 periods <- list("1987 to 2006" = c(1987, 2006), "1991 to 2006" = c(1991, 2006))
 
 changes_over <- function(years) {

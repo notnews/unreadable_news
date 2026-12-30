@@ -54,6 +54,37 @@ def clean_transcripts(text):
     return text.lower()
 
 
+def drop_repeated_lead(text):
+    """Remove the first copy of an opening that the NYT archive stores twice.
+
+    Through October 21, 1990 most articles read "LEAD: <opening> <opening> <rest>".
+    Only an exact repeat that directly follows the first copy is removed.
+    """
+
+    if not text.startswith("LEAD:"):
+        return text
+    body = text.removeprefix("LEAD:").strip()
+    opening = body[:12]
+    # Take the longest repeat, so that "Bora Bora is far." is not cut short.
+    start = body.rfind(opening)
+    while start > 0:
+        if body.startswith(body[:start].strip(), start):
+            return body[start:]
+        start = body.rfind(opening, 0, start + len(opening) - 1)
+    return text
+
+
+def repair_nyt(text):
+    """Undo two changes in how the NYT archive stored articles.
+
+    Besides the repeated opening, quotation marks are " from October 22, 1990
+    through July 31, 1996 and '' before and after. The scorer counts a " as a word
+    but not a ''.
+    """
+
+    return drop_repeated_lead(text).replace('"', "''")
+
+
 def flesch(text):
     r = Readability(text)
     try:
