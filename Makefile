@@ -46,6 +46,6 @@ nltk_data:
 	unzip -qo $(punkt) -d $(dir $(punkt))
 
 test_scoring: nltk_data
-	NLTK_DATA=$(CURDIR)/data/build/nltk_data uv run --no-project --python 3.11 --with-requirements requirements.txt python scripts/test_data_utils.py
+	NLTK_DATA=$(CURDIR)/data/build/nltk_data uv run --no-project --python 3.14 --with-requirements requirements.txt python scripts/test_data_utils.py
 
 check: lint test
